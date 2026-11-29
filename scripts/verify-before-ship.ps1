@@ -56,6 +56,9 @@
                              file gains a write target resolving under a code folder
                              beyond the committed baseline. Exit 3 = "not confirmed" (a
                              new target it cannot resolve): a failure, never a pass.
+     11b. glossary ratchet - scripts/glossary_ratchet.py: fails when a tracked file gains a
+                             word the fleet glossary or GLOSSARY.md lists under _Avoid_, or a
+                             glossary entry is malformed. Exit 3 = "not confirmed": a failure.
      12. pytest           - the unit suite, bracketed by the runtime write probe
                              (--snapshot before, --probe after): fails on any untracked
                              or ignored file the tests left under a code folder
@@ -102,6 +105,7 @@ Invoke-Stage "comment ratchet" { & $py "scripts/comment_ratchet.py" }
 Invoke-Stage "conventions ratchet" { & $py "scripts/conventions_ratchet.py" }
 Invoke-Stage "request budget ratchet" { & $py "scripts/request_budget_ratchet.py" }
 Invoke-Stage "runtime write ratchet" { & $py "scripts/runtime_write_ratchet.py" }
+Invoke-Stage "glossary ratchet" { & $py "scripts/glossary_ratchet.py" }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"
