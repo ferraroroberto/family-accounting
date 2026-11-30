@@ -41,6 +41,7 @@ family-accounting/
 │   ├── runtime_write_ratchet.py # vendored likewise; flags write targets under a code folder against .runtime-write-ratchet-baseline.json and probes what the tests leave behind
 │   ├── request_budget_ratchet.py # vendored likewise; flags polling and background-loop waste against .request-budget-ratchet-baseline.json
 │   ├── glossary_ratchet.py     # vendored likewise; flags words the glossaries avoid against .ratchets/glossary.json
+│   ├── personal_data_ratchet.py # vendored likewise; flags personal data in tracked files against .ratchets/personal-data.json
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
 │
 ├── tests/                      # pytest suite, one test module per src/ or app/ concern
@@ -77,5 +78,6 @@ None: `.structure-ratchet-baseline.json` is empty, so every file, function and d
 .\.venv\Scripts\python.exe scripts\request_budget_ratchet.py
 .\.venv\Scripts\python.exe scripts\runtime_write_ratchet.py
 .\.venv\Scripts\python.exe scripts\glossary_ratchet.py
+.\.venv\Scripts\python.exe scripts\personal_data_ratchet.py
 powershell -File scripts/verify-before-ship.ps1
 ```
