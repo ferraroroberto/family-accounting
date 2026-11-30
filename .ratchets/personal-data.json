@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "entries": [
+    {"key": "docs/architecture.mmd", "counts": {"term-app": 1}},
+    {"key": "docs/layout.md", "counts": {"term-app": 1}},
+    {"key": "scripts/verify-before-ship.ps1", "counts": {"term-app": 1}},
+    {"key": "tests/test_database.py", "counts": {"term-name": 1}}
+  ]
+}
