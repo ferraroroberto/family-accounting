@@ -16,6 +16,7 @@ All personal data (partner names, income figures, classification keywords) live 
 - **Classification state** — the mode of a stored transaction (keyword-ruled, contribution, pinned, released and so on) is derived in one place, `src/tx_state.py`, and every reader asks it. The Dashboard notes any rows whose stored mode is ambiguous. See [`docs/tx-state.md`](docs/tx-state.md).
 - **Reclassification** — re-run classification rules on all non-manually-overridden transactions in one click (account-type-aware). Individual rows can be **pinned** to a category from the UI so a correction the keywords cannot express survives every future keyword edit.
 - **Refunds net against spend** — a `devolucion compra`, direct-debit reversal, or insurance reimbursement reduces the category it was credited back to, rather than being ignored.
+- **Data structure view** — **Configuration → Data structure** shows how the database is built: its tables as a list or a diagram, columns, links and indexes, with **Copy Mermaid**. Read-only, structure only, never a row.
 - **Duplicate prevention** — SHA-256 hash per transaction prevents double-imports across overlapping date-range exports. The hash covers source, day, amount, description and the running balance after the row, so two genuine identical payments on one day are both kept; rows that still tie (no balance, or one balance for a batch of identical postings) are numbered in file order. Re-running an import with the same files is a no-op, so exporting a wider date range than strictly needed is always safe.
 
 > **Operators:** the deployment-specific runbook — which bank export format to download, what to name the files, and how previous exports are archived — lives as `HANDOFF.md` beside the bank exports themselves, not in this repo (it contains local paths and account detail). This README documents the application; that file documents one installation of it.
@@ -241,6 +242,7 @@ Maps account sources to local file paths for batch import:
 
 - **Joint** sub-tab: edit classification keywords for joint account categories. Saves `config.json` and immediately reclassifies the database.
 - **Personal** sub-tab: edit classification keywords for personal account categories (stored under `personal_classification_rules`).
+- **Data structure** sub-tab: one row per database (here `data/expenses.db`), opening its tables as a list or a diagram, one table with its neighbours, and **Copy Mermaid**. It is the viewer vendored from `project-scaffolding`, hosted in a Streamlit component frame ([`app/data_structure.py`](app/data_structure.py)); the file is opened read-only and read on each script run. A database that cannot be read shows `Unknown` with its reason and **Try again**, never an empty one.
 - **Manual override**: pin one transaction to a category (`manual_override = 1`) so reclassification leaves it alone, and release it again later. Use it where a keyword cannot express the correction — most often an internal transfer between two joint accounts, which looks exactly like a partner contribution and would otherwise be counted twice. Pinning to `contribution` with no partner marks a row explicitly neutral: excluded from expense compensation and worth zero in `contributions_comp`.
 - Filterable transaction table with **Account type** selector (joint/personal), category, rule, direction, source, and date range filters. Enriched split columns shown for joint transactions only.
 
@@ -363,6 +365,8 @@ Unclassified **joint** rows are excluded from the compensation maths, so they un
 ./.venv/bin/python -m pytest
 ```
 
+The browser tests of the Data structure view drive the app in Chromium; install it once with `python -m playwright install chromium` (using the venv's Python). They run on a temporary database and the example config.
+
 Several tests require `config.json` to be present and skip automatically when it is absent. Tests that depend on local bank files in `tmp/input/` also skip if the files are not present.
 
 ---
@@ -386,4 +390,4 @@ Several tests require `config.json` to be present and skip automatically when it
 | Database | SQLite (stdlib `sqlite3`) |
 | XLS parsing | [xlrd](https://xlrd.readthedocs.io) ≥ 2.0, [openpyxl](https://openpyxl.readthedocs.io) ≥ 3.1 |
 | Config validation | [jsonschema](https://python-jsonschema.readthedocs.io) ≥ 4.20 |
-| Testing | [pytest](https://pytest.org) ≥ 8.0 |
+| Testing | [pytest](https://pytest.org) ≥ 8.0, [Playwright](https://playwright.dev/python/) ≥ 1.50 |
