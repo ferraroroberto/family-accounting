@@ -15,7 +15,7 @@ flowchart TB
     IMPORTDATA["import_data.py\nImport tab: run imports, reclassify, preview"]
     CONFIGTAB["configuration.py\nConfiguration tab: edit keywords,\nfilterable transaction table,\nmanual override (pin a row's category)"]
     DSTAB["data_structure.py\nConfiguration > Data structure:\nStreamlit component host"]
-    DSFRAME["data_structure_view/\nframe page + host.js; vendored viewer\n(list, diagram, Copy Mermaid)"]
+    DSFRAME["assets/data_structure_view/\nframe page + host.js; vendored viewer\n(list, diagram, Copy Mermaid)"]
     LOADER["data_loader.py\n@st.cache_data config + transaction frames\n(keyed on db mtime) + cache-clear helpers"]
     RECLASSVIEW["_reclass_view.py\nreclassify-result renderer"]
     TXVIEW["_tx_view.py\nload + enrich transactions with\nideal-vs-actual split columns"]

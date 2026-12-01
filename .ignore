@@ -1,13 +1,13 @@
 # BEGIN vendored-copies (generated from .fleet.toml [vendored]; edit the manifest, not this block)
-/app/data_structure_view/_vendored/button
-/app/data_structure_view/_vendored/card
-/app/data_structure_view/_vendored/color-scheme
-/app/data_structure_view/_vendored/data-structure
-/app/data_structure_view/_vendored/icon-button
-/app/data_structure_view/_vendored/icons
-/app/data_structure_view/_vendored/modal
-/app/data_structure_view/_vendored/segmented
-/app/data_structure_view/_vendored/settings-group
+/assets/data_structure_view/_vendored/button
+/assets/data_structure_view/_vendored/card
+/assets/data_structure_view/_vendored/color-scheme
+/assets/data_structure_view/_vendored/data-structure
+/assets/data_structure_view/_vendored/icon-button
+/assets/data_structure_view/_vendored/icons
+/assets/data_structure_view/_vendored/modal
+/assets/data_structure_view/_vendored/segmented
+/assets/data_structure_view/_vendored/settings-group
 /docs/fleet-glossary.md
 /scripts/box_lock_gate.ps1
 /scripts/comment_ratchet.py
