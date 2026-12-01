@@ -32,8 +32,8 @@ instruction_frontmatter = { src = "scripts/instruction_frontmatter.py", sha = "e
 instruction_repeats = { src = "scripts/instruction_repeats.py", sha = "e55de9619b9625c5499e1b9077350f9860e6037b", dest = "scripts/instruction_repeats.py" }
 request_budget_ratchet = { src = "scripts/request_budget_ratchet.py", sha = "48db2132dab2dfc38b6154948ca17fd1f4b9232f", dest = "scripts/request_budget_ratchet.py", requires = ["request_budget_scan"] }
 request_budget_scan = { src = "scripts/request_budget_scan.py", sha = "5ba99b0a04b1b5d7b3689f8f7a59bd3fe625a9bc", dest = "scripts/request_budget_scan.py" }
-schema_routes = { src = "src/schema_routes.py", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "src/schema_routes.py" }
-data-structure = { src = "app/webapp/static/_vendored/data-structure", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/data-structure" }
+schema_routes = { src = "src/schema_routes.py", sha = "b2aee10ff3db033495dc535e6993ec6a331b98b6", dest = "src/schema_routes.py" }
+data-structure = { src = "app/webapp/static/_vendored/data-structure", sha = "b2aee10ff3db033495dc535e6993ec6a331b98b6", dest = "assets/data_structure_view/_vendored/data-structure" }
 card = { src = "app/webapp/static/_vendored/card", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/card" }
 modal = { src = "app/webapp/static/_vendored/modal", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/modal" }
 button = { src = "app/webapp/static/_vendored/button", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/button" }
