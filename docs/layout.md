@@ -10,6 +10,7 @@ family-accounting/
 │   ├── import_data.py          # Import tab: ingest bank files, reclassify
 │   ├── configuration.py        # Configuration tab: keywords and transactions
 │   ├── data_loader.py          # Streamlit-cached config and transaction-frame helpers
+│   ├── data_structure.py       # Configuration > Data structure: hosts the viewer as a Streamlit component
 │   ├── _reclass_view.py        # reclassify-result renderer shared by the Import and Configuration tabs
 │   └── _tx_view.py             # transaction-view helpers shared by the Dashboard and Configuration tabs
 │
@@ -18,6 +19,8 @@ family-accounting/
 │   ├── classifier.py           # keyword-based transaction classifier
 │   ├── config_manager.py       # load / validate / save config.json
 │   ├── database.py             # SQLite schema, queries, migrations
+│   ├── data_structure.py       # which SQLite files the Data structure view shows
+│   ├── schema_routes.py        # vendored from project-scaffolding: read-only structure reader; re-vendor, never edit
 │   ├── cb_columns.py           # the cb_* CaixaBank columns, defined once for schema, insert and parser
 │   ├── ingest.py               # orchestrate parse → classify → insert
 │   ├── reports.py              # monthly compensation report
@@ -43,6 +46,9 @@ family-accounting/
 │   ├── glossary_ratchet.py     # vendored likewise; flags words the glossaries avoid against .ratchets/glossary.json
 │   ├── personal_data_ratchet.py # vendored likewise; flags personal data in tracked files against .ratchets/personal-data.json
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
+│
+├── assets/                     # files the app ships to the browser
+│   └── data_structure_view/    # the Data structure component frame: index.html, host.js, host.css and _vendored/ (re-vendor, never edit)
 │
 ├── tests/                      # pytest suite, one test module per src/ or app/ concern
 └── docs/                       # durable reference: this file and architecture.mmd

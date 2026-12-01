@@ -7,6 +7,7 @@ from pathlib import Path
 import pandas as pd
 import streamlit as st
 
+from app import data_structure
 from app._reclass_view import render_reclass_summary
 from app._tx_view import enrich_transactions_split
 from app.data_loader import (
@@ -449,7 +450,10 @@ def render() -> None:
 
     cfg = get_config()
 
-    tab_joint, tab_personal = st.tabs(["Joint", "Personal"])
+    tab_joint, tab_personal, tab_structure = st.tabs(["Joint", "Personal", "Data structure"])
+
+    with tab_structure:
+        data_structure.render()
 
     with tab_joint:
         st.subheader("Classification keywords — Joint accounts")

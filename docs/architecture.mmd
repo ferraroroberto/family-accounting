@@ -14,6 +14,8 @@ flowchart TB
     DASH["dashboard.py\nDashboard tab: metrics, pie chart,\nmonthly compensation table + charts"]
     IMPORTDATA["import_data.py\nImport tab: run imports, reclassify, preview"]
     CONFIGTAB["configuration.py\nConfiguration tab: edit keywords,\nfilterable transaction table,\nmanual override (pin a row's category)"]
+    DSTAB["data_structure.py\nConfiguration > Data structure:\nStreamlit component host"]
+    DSFRAME["assets/data_structure_view/\nframe page + host.js; vendored viewer\n(list, diagram, Copy Mermaid)"]
     LOADER["data_loader.py\n@st.cache_data config + transaction frames\n(keyed on db mtime) + cache-clear helpers"]
     RECLASSVIEW["_reclass_view.py\nreclassify-result renderer"]
     TXVIEW["_tx_view.py\nload + enrich transactions with\nideal-vs-actual split columns"]
@@ -28,6 +30,8 @@ flowchart TB
   CONFIGTAB --> LOADER
   CONFIGTAB --> RECLASSVIEW
   CONFIGTAB --> TXVIEW
+  CONFIGTAB --> DSTAB
+  DSTAB --> DSFRAME
 
   subgraph corelogic["src/ — business logic (no Streamlit import allowed)"]
     CFGMGR["config_manager.py\nload / validate (jsonschema) / save config.json\nproject_root, partner_names, resolve_path,\nresolve_source_file (glob -> newest match)"]
@@ -39,6 +43,8 @@ flowchart TB
     TXSTATE["tx_state.py\nTxState + derive_tx_state: the one place the\nclassification columns become a state;\nreader predicates + ambiguity counts"]
     LOGGER["logger.py\nshared logging setup"]
     WGUARD["write_guard.py\nrefuses a write target under a code folder"]
+    DSDATA["data_structure.py\nwhich SQLite files are shown"]
+    SCHEMA["schema_routes.py (vendored)\nread-only structure reader, never a row"]
     CBCOLS["cb_columns.py\ncb_* column list: single source for\nschema, insert and parser skeleton"]
     subgraph parsers["parsers/"]
       CAIXA["caixabank.py\nauto-detect header row,\nwide/compact XLS(X) layouts"]
@@ -47,6 +53,9 @@ flowchart TB
   end
 
   TXVIEW --> CALC
+  DSTAB --> DSDATA
+  DSDATA --> SCHEMA
+  DSDATA --> DB
   LOADER --> CFGMGR
   IMPORTDATA --> CFGMGR
   IMPORTDATA --> INGEST
@@ -89,6 +98,7 @@ flowchart TB
 
   SQLITEDB[("data/expenses.db\n(gitignored SQLite: transactions, import_log)")]
   DB <--> SQLITEDB
+  SCHEMA -->|read-only| SQLITEDB
 
   subgraph cli["scripts/ — CLI entry points (no Streamlit)"]
     IMPORTCLI["import_bank_files.py\nrun configured imports; --dry-run"]
@@ -101,7 +111,7 @@ flowchart TB
   TRIAGE --> CFGMGR
 
   subgraph tests["tests/ — pytest"]
-    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation"]
+    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation ·\ntest_data_structure_browser (Playwright)"]
   end
   TESTFILES -.-> corelogic
   TESTFILES -.->|skip if config.json /\nlocal bank files absent| CFGFILE
