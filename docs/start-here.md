@@ -18,8 +18,10 @@ git --version; py -3 --version
 
 ## 2. Clone the repo
 
+Replace `REPOSITORY_URL` with the address from the **Code** button on the repo's page.
+
 ```powershell
-git clone https://github.com/ferraroroberto/family-accounting; cd family-accounting
+git clone REPOSITORY_URL expense-tracker; cd expense-tracker
 ```
 
 - **Check:** the folder listing (`ls`) shows `requirements.txt`.
