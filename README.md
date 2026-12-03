@@ -31,49 +31,7 @@ See [`docs/layout.md`](docs/layout.md) for the canonical directory tree, where n
 
 ## Setup
 
-### Prerequisites
-
-- Python 3.11+
-- A virtual environment (recommended)
-- Node.js (`npx`), only for the duplicate-code check in the `scripts/verify-before-ship.ps1` gate
-
-### Install
-
-```bash
-python -m venv .venv
-
-# Windows
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-# macOS / Linux
-./.venv/bin/python -m pip install -r requirements.txt
-```
-
-### Configure
-
-Copy the example config and edit it with your actual data:
-
-```bash
-cp config.example.json config.json
-```
-
-Edit `config.json` to set:
-- Partner names and labels
-- Net income values (used for income-ratio share formulas)
-- Category share formulas and fixed percentages
-- Classification keywords per category
-- Account definitions and bank import file paths
-
-See [`config.example.json`](config.example.json) for the full schema with annotations.
-
-### Run
-
-```bash
-# Windows — double-click or run:
-launch_app.bat
-
-# macOS / Linux:
-PYTHONPATH=. ./.venv/bin/python -m streamlit run app/streamlit_app.py --browser.gatherUsageStats=false
-```
+Install and run the app step by step with [`docs/start-here.md`](docs/start-here.md); [`docs/quick-reference.md`](docs/quick-reference.md) is one page on its process, port, state files and restarts.
 
 ---
 
@@ -358,6 +316,8 @@ Unclassified **joint** rows are excluded from the compensation maths, so they un
 
 ## Testing
 
+The gate before shipping a change is `scripts/verify-before-ship.ps1`. Its duplicate-code check needs Node.js (`npx`).
+
 ```bash
 # Windows
 .\.venv\Scripts\python.exe -m pytest
@@ -374,6 +334,7 @@ Several tests require `config.json` to be present and skip automatically when it
 ## Security Notes
 
 - No network calls. No credentials. All data is local.
+- The web server listens on every network interface and the app has no sign-in; [Ports](docs/quick-reference.md#ports) says how to limit it to this computer.
 - `config.json` (personal rules and income) is gitignored.
 - `data/*.db` (transaction database) is gitignored.
 - `tmp/` (local input files and working notes) is gitignored.

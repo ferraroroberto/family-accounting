@@ -51,7 +51,7 @@ family-accounting/
 │   └── data_structure_view/    # the Data structure component frame: index.html, host.js, host.css and _vendored/ (re-vendor, never edit)
 │
 ├── tests/                      # pytest suite, one test module per src/ or app/ concern
-└── docs/                       # durable reference: this file and architecture.mmd
+└── docs/                       # durable reference: start-here, quick-reference, this file, tx-state, the fleet glossary and architecture.mmd
 ```
 
 ## Rules
