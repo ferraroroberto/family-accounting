@@ -34,15 +34,15 @@ family-accounting/
 │   ├── classify_triage.py      # unclassified report and keyword vetting
 │   ├── verify-before-ship.ps1  # the verification gate
 │   ├── structure_ratchet.py    # vendored from project-scaffolding; re-vendor, never edit
-│   ├── instruction_ratchet.py  # vendored likewise; lints CLAUDE.md / AGENTS.md against .instruction-ratchet-baseline.json
-│   ├── doc_refs_ratchet.py     # vendored likewise; checks doc references against .doc-refs-ratchet-baseline.json
-│   ├── dead_code_ratchet.py    # vendored likewise; flags unreferenced functions against .dead-code-ratchet-baseline.json
-│   ├── static_ratchet.py       # vendored likewise; flags duplicated blocks, unused names and bug/security patterns against .static-ratchet-baseline.json
-│   ├── docs_ratchet.py         # vendored likewise; flags README size and history markers in docs against .docs-ratchet-baseline.json
-│   ├── comment_ratchet.py      # vendored likewise; flags issue references in comments against .comment-ratchet-baseline.json
-│   ├── conventions_ratchet.py  # vendored likewise; flags the enabled convention rules (the `rules` list in .fleet.toml) against .conventions-ratchet-baseline.json
-│   ├── runtime_write_ratchet.py # vendored likewise; flags write targets under a code folder against .runtime-write-ratchet-baseline.json and probes what the tests leave behind
-│   ├── request_budget_ratchet.py # vendored likewise; flags polling and background-loop waste against .request-budget-ratchet-baseline.json
+│   ├── instruction_ratchet.py  # vendored likewise; lints CLAUDE.md / AGENTS.md against .ratchets/instruction.json
+│   ├── doc_refs_ratchet.py     # vendored likewise; checks doc references against .ratchets/doc-refs.json
+│   ├── dead_code_ratchet.py    # vendored likewise; flags unreferenced functions against .ratchets/dead-code.json
+│   ├── static_ratchet.py       # vendored likewise; flags duplicated blocks, unused names and bug/security patterns against .ratchets/static.json
+│   ├── docs_ratchet.py         # vendored likewise; flags README size and history markers in docs against .ratchets/docs.json
+│   ├── comment_ratchet.py      # vendored likewise; flags issue references in comments against .ratchets/comment.json
+│   ├── conventions_ratchet.py  # vendored likewise; flags the enabled convention rules (the `rules` list in .fleet.toml) against .ratchets/conventions.json
+│   ├── runtime_write_ratchet.py # vendored likewise; flags write targets under a code folder against .ratchets/runtime-write.json and probes what the tests leave behind
+│   ├── request_budget_ratchet.py # vendored likewise; flags polling and background-loop waste against .ratchets/request-budget.json
 │   ├── glossary_ratchet.py     # vendored likewise; flags words the glossaries avoid against .ratchets/glossary.json
 │   ├── personal_data_ratchet.py # vendored likewise; flags personal data in tracked files against .ratchets/personal-data.json
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
@@ -68,7 +68,7 @@ None declared: `extra_roots` in `.fleet.toml` is empty because every tracked roo
 
 ## Baselined offenders
 
-None: `.structure-ratchet-baseline.json` is empty, so every file, function and directory is inside the limits. A UI tab stays under the function limit by keeping `render` a thin orchestrator over named `_render_*` helpers in the same module.
+None: `.ratchets/structure.json` is empty, so every file, function and directory is inside the limits. A UI tab stays under the function limit by keeping `render` a thin orchestrator over named `_render_*` helpers in the same module.
 
 ## Verify
 
