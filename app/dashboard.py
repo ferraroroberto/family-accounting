@@ -364,7 +364,7 @@ def _render_rule_filters(rule_df: pd.DataFrame) -> tuple[str, pd.DataFrame, bool
         filtered = filtered[filtered["category"].isin(sel_cats)]
     if rule_kw.strip():
         filtered = filtered[
-            filtered["rule"].str.contains(rule_kw.strip(), case=False, na=False)
+            filtered["rule"].str.contains(rule_kw.strip(), case=False, na=False, regex=False)
         ]
     if isinstance(date_range, (list, tuple)) and len(date_range) == 2:
         _d0, _d1 = date_range
