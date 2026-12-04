@@ -63,12 +63,15 @@ def test_gate_runs_ratchet_and_fails_on_any_nonzero_exit(name: str) -> None:
 _BASELINE_NAME = re.compile(r"\.ratchets/[\w-]+\.json|\.[\w-]+-baseline\.json")
 
 
-def test_docs_name_only_baselines_that_exist() -> None:
+def test_prose_names_only_baselines_that_exist() -> None:
     # The doc refs ratchet does not read these dotfile names, so a moved baseline
     # would otherwise leave the prose pointing at nothing.
     dangling = [
         f"{path.relative_to(ROOT).as_posix()}:{number} {name}"
-        for path in [ROOT / "README.md", *sorted(ROOT.glob("docs/**/*.md"))]
+        for path in [
+            *(ROOT / name for name in ("README.md", "CLAUDE.md", ".fleet.toml")),
+            *sorted(ROOT.glob("docs/**/*.md")),
+        ]
         for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1)
         for name in _BASELINE_NAME.findall(line)
         if not (ROOT / name).is_file()
