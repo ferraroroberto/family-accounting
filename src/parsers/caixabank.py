@@ -277,6 +277,27 @@ def _cell_is_empty(sheet: _SheetLike, ri: int, ci: int) -> bool:
     return v == "" or v is None
 
 
+# (concepto_propio, concepto_comun) -> the complementary-concept-9 label the older
+# export carried for that pair. The newer export omits the label, so the same
+# movement would get a different description and hash as a new row. Only pairs
+# whose stored history shows one label (card purchases: ~96% share one code) are
+# listed; a pair whose history splits across several labels is left out, since a
+# guess would mismatch rows instead of matching them.
+CONCEPT_LABELS: dict[tuple[str, str], str] = {
+    ("040", "12"): "04000022SIO COMPRA CON TARJETA",
+    ("040", "98"): "04009999SIO ANUL.OPERACION TARJ",
+    ("027", "02"): "02700000NOE NÓMINA",
+    ("040", "11"): "04000001TOC REINT.CAJERO",
+}
+
+
+def concept_label(propio: str | None, comun: str | None, cc9: str | None) -> str | None:
+    """The label to restore into concept 9, or ``None`` when the cell is filled or the pair is unmapped."""
+    if (cc9 or "").strip():
+        return None
+    return CONCEPT_LABELS.get(((propio or "").strip(), (comun or "").strip()))
+
+
 def _description_from_cc(cells: dict[str, str]) -> str:
     """Join non-empty Concepto complementario 1…10, collapsed whitespace."""
     parts = [" ".join((cells.get(f"cc{k}") or "").split()) for k in range(1, 11)]
@@ -327,7 +348,8 @@ def _parse_wide_rows(
         if bal is None and "saldo" in colmap and not _cell_is_empty(sheet, ri, colmap["saldo"]):
             bal = _float_cell(sheet.cell_value(ri, colmap["saldo"]))
 
-        desc = _description_from_cc(cells)
+        label = concept_label(cells.get("concepto_propio"), cells.get("concepto_comun"), cells.get("cc9"))
+        desc = _description_from_cc({**cells, "cc9": label} if label else cells)
         ds = op.isoformat()
         cb: dict[str, Any] = cb_null_row()
         cb.update({

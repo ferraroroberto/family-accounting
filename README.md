@@ -17,7 +17,7 @@ All personal data (partner names, income figures, classification keywords) live 
 - **Reclassification** — re-run classification rules on all non-manually-overridden transactions in one click (account-type-aware). Individual rows can be **pinned** to a category from the UI so a correction the keywords cannot express survives every future keyword edit.
 - **Refunds net against spend** — a `devolucion compra`, direct-debit reversal, or insurance reimbursement reduces the category it was credited back to, rather than being ignored.
 - **Data structure view** — **Configuration → Data structure** shows how the database is built: its tables as a list or a diagram, columns, links and indexes, with **Copy Mermaid**. Read-only, structure only, never a row.
-- **Duplicate prevention** — SHA-256 hash per transaction prevents double-imports across overlapping date-range exports. The hash covers source, day, amount, description and the running balance after the row, so two genuine identical payments on one day are both kept; rows that still tie (no balance, or one balance for a batch of identical postings) are numbered in file order. Re-running an import with the same files is a no-op, so exporting a wider date range than strictly needed is always safe.
+- **Duplicate prevention** — SHA-256 hash per transaction prevents double-imports across overlapping date-range exports. The hash covers source, day, amount, description and the running balance after the row, so two genuine identical payments on one day are both kept; rows that still tie (no balance, or one balance for a batch of identical postings) are numbered in file order. Re-running an import with the same files is a no-op, so exporting a wider date range than strictly needed is always safe. CaixaBank's newer export omits the label older exports carry in complementary concept 9 (`04000022SIO COMPRA CON TARJETA` on a card purchase); the parser restores it from the concept codes for the pairs listed in `CONCEPT_LABELS`, so both formats hash alike and the card catch-all keyword keeps matching.
 
 > **Operators:** the deployment-specific runbook — which bank export format to download, what to name the files, and how previous exports are archived — lives as `HANDOFF.md` beside the bank exports themselves, not in this repo (it contains local paths and account detail). This README documents the application; that file documents one installation of it.
 
@@ -310,6 +310,9 @@ Everything the UI does to the data is also reachable headlessly, for runbooks an
 
 # Monthly compensation table + running balance
 .\.venv\Scripts\python.exe -m scripts.classify_triage --compensation
+
+# One-off: give stored rows from the newer CaixaBank export their concept-9 label (dry run; --apply backs up first)
+.\.venv\Scripts\python.exe -m scripts.restore_concept_labels
 ```
 
 Unclassified **joint** rows are excluded from the compensation maths, so they understate what is owed — `--summary` reports that share explicitly rather than letting it pass as a clean run.

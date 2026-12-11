@@ -32,6 +32,7 @@ family-accounting/
 ├── scripts/                    # CLI entry points, the gate and the vendored ratchet
 │   ├── import_bank_files.py    # run the configured imports
 │   ├── classify_triage.py      # unclassified report and keyword vetting
+│   ├── restore_concept_labels.py # one-off: restore the concept-9 label into stored CaixaBank rows, rehash, reclassify
 │   ├── verify-before-ship.ps1  # the verification gate
 │   ├── structure_ratchet.py    # vendored from project-scaffolding; re-vendor, never edit
 │   ├── instruction_ratchet.py  # vendored likewise; lints CLAUDE.md / AGENTS.md against .ratchets/instruction.json
