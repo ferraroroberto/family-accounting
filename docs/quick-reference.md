@@ -9,6 +9,7 @@ A local Streamlit app that two partners use to track shared household expenses: 
 | Streamlit server | `launch_app.bat`, or `streamlit run` (see [step 7](start-here.md#7-start-the-app)) | serves the web app; reads and writes the database and `config.json` |
 | `scripts.import_bank_files` | you, from a terminal | imports the configured exports, then exits |
 | `scripts.classify_triage` | you, from a terminal | reports unclassified rows and the compensation table, then exits |
+| `scripts.restore_concept_labels` | you, from a terminal | rewrites description and hash of stored CaixaBank rows missing their concept-9 label (dry run unless `--apply`), then exits |
 
 There is no tray app, scheduled job or background worker. The server stops with Ctrl+C in its terminal, or by closing that window.
 

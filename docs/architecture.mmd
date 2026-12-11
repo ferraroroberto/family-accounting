@@ -47,7 +47,7 @@ flowchart TB
     SCHEMA["schema_routes.py (vendored)\nread-only structure reader, never a row"]
     CBCOLS["cb_columns.py\ncb_* column list: single source for\nschema, insert and parser skeleton"]
     subgraph parsers["parsers/"]
-      CAIXA["caixabank.py\nauto-detect header row,\nwide/compact XLS(X) layouts"]
+      CAIXA["caixabank.py\nauto-detect header row,\nwide/compact XLS(X) layouts,\nrestores the concept-9 label"]
       REVOLUT["revolut.py\nRevolut CSV, filters State==COMPLETED"]
     end
   end
@@ -103,15 +103,19 @@ flowchart TB
   subgraph cli["scripts/ — CLI entry points (no Streamlit)"]
     IMPORTCLI["import_bank_files.py\nrun configured imports; --dry-run"]
     TRIAGE["classify_triage.py\nunclassified report, keyword\ncollision check, compensation table"]
+    LABELS["restore_concept_labels.py\none-off: restore concept-9 label,\nrehash, reclassify; --apply backs up"]
   end
   IMPORTCLI --> INGEST
   IMPORTCLI --> CFGMGR
   TRIAGE --> DB
   TRIAGE --> REPORTS
   TRIAGE --> CFGMGR
+  LABELS --> DB
+  LABELS --> CAIXA
+  LABELS --> CFGMGR
 
   subgraph tests["tests/ — pytest"]
-    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation ·\ntest_data_structure_browser (Playwright)"]
+    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_concept_labels · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation ·\ntest_data_structure_browser (Playwright)"]
   end
   TESTFILES -.-> corelogic
   TESTFILES -.->|skip if config.json /\nlocal bank files absent| CFGFILE
