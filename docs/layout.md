@@ -46,6 +46,7 @@ family-accounting/
 │   ├── request_budget_ratchet.py # vendored likewise; flags polling and background-loop waste against .ratchets/request-budget.json
 │   ├── glossary_ratchet.py     # vendored likewise; flags words the glossaries avoid against .ratchets/glossary.json
 │   ├── personal_data_ratchet.py # vendored likewise; flags personal data in tracked files against .ratchets/personal-data.json
+│   ├── security_ratchet.py     # vendored likewise; runs ruff, Semgrep and pip-audit against .ratchets/security.json (rules: security_rules.yaml)
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
 │
 ├── assets/                     # files the app ships to the browser
@@ -86,5 +87,6 @@ None: `.ratchets/structure.json` is empty, so every file, function and directory
 .\.venv\Scripts\python.exe scripts\runtime_write_ratchet.py
 .\.venv\Scripts\python.exe scripts\glossary_ratchet.py
 .\.venv\Scripts\python.exe scripts\personal_data_ratchet.py
+.\.venv\Scripts\python.exe scripts\security_ratchet.py
 powershell -File scripts/verify-before-ship.ps1
 ```

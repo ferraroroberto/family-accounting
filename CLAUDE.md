@@ -34,6 +34,7 @@ Each is a stage of `scripts/verify-before-ship.ps1` (its header lists every stag
 - `[request_budget_ratchet]` (`scripts/request_budget_ratchet.py`): `docs/request-budget-ratchet.md`. A Streamlit app whose only browser JavaScript is the Data structure frame, which does not poll: the baseline is empty and `scan-per-request` is off.
 - `[personal_data_ratchet]` (`scripts/personal_data_ratchet.py`): `docs/personal-data-ratchet.md`. The baseline records existing hits and may only shrink; `LICENSE` is excluded.
 - `[glossary_ratchet]` (`scripts/glossary_ratchet.py`): `docs/glossary-ratchet.md`.
+- `[security_ratchet]` (`scripts/security_ratchet.py`): `docs/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
 ## Internal architecture
 
 [`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's own internal structure (the `app/` UI package, the `src/` business logic, the two bank parsers, `config.json`/`data/expenses.db` as data stores, `tests/`) — the per-repo counterpart to `ferraroroberto/fleet-config`'s fleet-wide `/system-map`. Update it in the same PR as any material structural change (a module added/moved/renamed, a new parser, a new table/column, a new UI tab) — same anti-staleness contract as a `.fleet.toml` `description` field. It is not auto-generated and not covered by the `pytest` suite.
