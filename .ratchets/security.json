@@ -1,7 +1,4 @@
 {
   "version": 1,
-  "entries": [
-    {"key": "semgrep:sql-built-from-values:src/database.py:417d61ba636e", "file": "src/database.py"},
-    {"key": "semgrep:streamlit-unsafe-html:app/dashboard.py:11ad00353dbd", "file": "app/dashboard.py"}
-  ]
+  "entries": []
 }

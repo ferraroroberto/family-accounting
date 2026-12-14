@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import html
 import re
 from pathlib import Path
 
@@ -76,9 +77,10 @@ def _format_eu_decimal(value: object) -> str:
 
 def _metric_card(label: str, value: str, caption_text: str) -> None:
     """Compact metric card with smaller font for dense multi-column layouts."""
+    # security-exempt: the markup is literal and both values are html.escape()d; a category label comes from config.json.
     st.markdown(
-        f"<p style='font-size:0.8rem;margin:0 0 2px;color:rgba(250,250,250,0.6)'>{label}</p>"
-        f"<p style='font-size:1.15rem;font-weight:700;margin:0 0 4px;line-height:1.2'>{value}</p>",
+        f"<p style='font-size:0.8rem;margin:0 0 2px;color:rgba(250,250,250,0.6)'>{html.escape(label)}</p>"
+        f"<p style='font-size:1.15rem;font-weight:700;margin:0 0 4px;line-height:1.2'>{html.escape(value)}</p>",
         unsafe_allow_html=True,
     )
     st.caption(caption_text)

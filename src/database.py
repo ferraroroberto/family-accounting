@@ -86,11 +86,12 @@ _ADDED_COLUMNS: tuple[tuple[str, str], ...] = (
 )
 
 
-def _ensure_columns(conn: sqlite3.Connection, columns: tuple[tuple[str, str], ...]) -> None:
-    """Add every column of *columns* the transactions table does not have yet."""
+def _ensure_columns(conn: sqlite3.Connection) -> None:
+    """Add every column of ``_ADDED_COLUMNS`` the transactions table does not have yet."""
     existing = {row[1] for row in conn.execute("PRAGMA table_info(transactions)")}
-    for name, ddl in columns:
+    for name, ddl in _ADDED_COLUMNS:
         if name not in existing:
+            # security-exempt: DDL takes no bound parameter, and name and ddl come only from the constant _ADDED_COLUMNS.
             conn.execute(f"ALTER TABLE transactions ADD COLUMN {name} {ddl}")
 
 
@@ -132,7 +133,7 @@ def _migrate_v2_balance_keyed_hashes(conn: sqlite3.Connection) -> int:
 def init_db(conn: sqlite3.Connection) -> None:
     conn.executescript(SCHEMA)
     conn.commit()
-    _ensure_columns(conn, _ADDED_COLUMNS)
+    _ensure_columns(conn)
     conn.commit()
     ver = conn.execute("PRAGMA user_version").fetchone()[0]
     if ver < 1:
