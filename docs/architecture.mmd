@@ -41,6 +41,7 @@ flowchart TB
     REPORTS["reports.py\nmonthly_compensation_report\n(category net incl. refunds,\nplus contributions_comp)"]
     DB["database.py\nSQLite schema, connect/init_db,\ninsert + query helpers, dedup by hash,\nmanual-override pin/release"]
     TXSTATE["tx_state.py\nTxState + derive_tx_state: the one place the\nclassification columns become a state;\nreader predicates + ambiguity counts"]
+    QUERY["query.py\npython -m src.query: coverage / search / totals\nover a read-only connection"]
     LOGGER["logger.py\nshared logging setup"]
     WGUARD["write_guard.py\nrefuses a write target under a code folder"]
     DSDATA["data_structure.py\nwhich SQLite files are shown"]
@@ -69,6 +70,8 @@ flowchart TB
   ENTRY --> CFGMGR
   ENTRY --> DB
 
+  QUERY --> DB
+  QUERY --> CBCOLS
   INGEST --> CLASSIFIER
   INGEST --> CFGMGR
   INGEST --> DB
@@ -99,6 +102,7 @@ flowchart TB
   SQLITEDB[("data/expenses.db\n(gitignored SQLite: transactions, import_log)")]
   DB <--> SQLITEDB
   SCHEMA -->|read-only| SQLITEDB
+  QUERY -->|read-only| SQLITEDB
 
   subgraph cli["scripts/ — CLI entry points (no Streamlit)"]
     IMPORTCLI["import_bank_files.py\nrun configured imports; --dry-run"]
@@ -115,7 +119,7 @@ flowchart TB
   LABELS --> CFGMGR
 
   subgraph tests["tests/ — pytest"]
-    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_concept_labels · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation ·\ntest_data_structure_browser (Playwright)"]
+    TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_concept_labels · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation · test_query ·\ntest_data_structure_browser (Playwright)"]
   end
   TESTFILES -.-> corelogic
   TESTFILES -.->|skip if config.json /\nlocal bank files absent| CFGFILE
