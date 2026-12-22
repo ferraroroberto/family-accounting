@@ -20,7 +20,6 @@ family-accounting/
 │   ├── config_manager.py       # load / validate / save config.json
 │   ├── database.py             # SQLite schema, queries, migrations
 │   ├── data_structure.py       # which SQLite files the Data structure view shows
-│   ├── schema_routes.py        # vendored from project-scaffolding: read-only structure reader; re-vendor, never edit
 │   ├── cb_columns.py           # the cb_* CaixaBank columns, defined once for schema, insert and parser
 │   ├── ingest.py               # orchestrate parse → classify → insert
 │   ├── reports.py              # monthly compensation report
