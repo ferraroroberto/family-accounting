@@ -124,7 +124,7 @@ def test_totals(capsys, db_path: Path, by: str, groups: list[tuple[str, float]])
 )
 def test_repeat_runs_are_byte_identical(db_path: Path, argv: list[str]) -> None:
     command = [sys.executable, "-m", "src.query", *argv, "--db", str(db_path)]
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[3]
     first, second = (
         subprocess.run(
             command,

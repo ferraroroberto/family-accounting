@@ -23,7 +23,7 @@ def test_income_ratio_sums_one() -> None:
 
 
 def test_net_matches_monthly_category_comp() -> None:
-    p = Path(__file__).resolve().parents[1] / "config.json"
+    p = Path(__file__).resolve().parents[3] / "config.json"
     if not p.is_file():
         pytest.skip("config.json missing")
     with p.open(encoding="utf-8") as f:
@@ -54,7 +54,7 @@ def test_share_for_transaction_row_uses_the_category_share_outside_the_contribut
 
 
 def test_monthly_compensation_sign() -> None:
-    p = Path(__file__).resolve().parents[1] / "config.json"
+    p = Path(__file__).resolve().parents[3] / "config.json"
     if not p.is_file():
         pytest.skip("config.json missing")
     with p.open(encoding="utf-8") as f:

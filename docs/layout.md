@@ -39,7 +39,7 @@ family-accounting/
 ├── assets/                     # files the app ships to the browser
 │   └── data_structure_view/    # the Data structure component frame: index.html, host.js, host.css and _vendored/ (re-vendor, never edit)
 │
-├── tests/                      # pytest suite, one test module per src/ or app/ concern
+├── tests/                      # pytest suite, one module per concern, in tests/unit/<domain>/
 └── docs/                       # durable reference: start-here, quick-reference, this file, tx-state, the fleet glossary and architecture.mmd
 ```
 

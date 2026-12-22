@@ -7,7 +7,7 @@ from pathlib import Path
 
 from src.classifier import ALL_CATEGORIES, RULE_CATEGORIES
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 CODE_FOLDERS = ("app", "src", "scripts")
 # Two adjacent category names in a quoted list is a re-spelled copy of the tuple.
 RESPELLED = re.compile(r"""["']kids["']\s*,\s*["']food["']""")
