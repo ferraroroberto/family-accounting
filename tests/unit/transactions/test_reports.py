@@ -9,7 +9,7 @@ from src.reports import monthly_compensation_report
 
 @pytest.fixture
 def cfg() -> dict:
-    p = Path(__file__).resolve().parents[1] / "config.json"
+    p = Path(__file__).resolve().parents[3] / "config.json"
     if not p.is_file():
         pytest.skip("config.json missing")
     with p.open(encoding="utf-8") as f:

@@ -9,7 +9,7 @@ from src.parsers.caixabank import (
 )
 from src.parsers.revolut import parse_revolut_csv
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[3]
 
 
 def test_caixabank_european_amounts() -> None:

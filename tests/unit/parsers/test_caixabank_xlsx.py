@@ -125,7 +125,7 @@ def test_full_ingest_pipeline_caixabank_joint() -> None:
     from pathlib import Path as P
 
     import pytest
-    root = P(__file__).resolve().parents[1]
+    root = P(__file__).resolve().parents[3]
     xls = root / "tmp" / "input" / "caixabank_joint.XLS"
     if not xls.is_file():
         xls = root / "tmp" / "input" / "caixabank_joint.xls"

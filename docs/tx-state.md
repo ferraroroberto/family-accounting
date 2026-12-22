@@ -46,7 +46,7 @@ The two predicates differ on exactly the unsorted joint inflows, which is the di
 
 ## Behaviour it keeps
 
-Declaring the state changes no total. `tests/test_tx_characterisation.py` builds a fixture containing every row kind through the real write paths and pins the monthly report, the dashboard split frames and the per-row split. The dashboard shows the three ambiguous counts as a caption when any is non-zero and leaves every sum as it was.
+Declaring the state changes no total. `tests/unit/transactions/test_tx_characterisation.py` builds a fixture containing every row kind through the real write paths and pins the monthly report, the dashboard split frames and the per-row split. The dashboard shows the three ambiguous counts as a caption when any is non-zero and leaves every sum as it was.
 
 The derive function reports and never rejects: a stored row is never changed or refused because of its state. A row in `unknown` is read as an ordinary row by both predicates, the legacy answer for a vocabulary the app does not write. Whether the sums should treat an unsorted inflow or a partner-less contribution differently, and whether releasing a pin should reclassify the row, are separate decisions that start from these counts.
 
