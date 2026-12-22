@@ -78,6 +78,17 @@ def connect(db_path: Path | None = None) -> sqlite3.Connection:
     return conn
 
 
+def connect_readonly(db_path: Path | None = None) -> sqlite3.Connection:
+    """Open an existing database so that every write through the connection fails.
+
+    A missing file raises ``sqlite3.OperationalError`` instead of being created.
+    """
+    uri = f"{(db_path or default_db_path()).resolve().as_uri()}?mode=ro"
+    conn = sqlite3.connect(uri, uri=True)  # runtime-write-exempt: a mode=ro URI writes nothing
+    conn.row_factory = sqlite3.Row
+    return conn
+
+
 # Columns added after the first release, as (name, ALTER TABLE column definition).
 _ADDED_COLUMNS: tuple[tuple[str, str], ...] = (
     ("rule", "TEXT"),
