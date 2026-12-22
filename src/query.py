@@ -196,7 +196,7 @@ def _totals_lines(result: dict[str, Any]) -> list[str]:
 _RENDERERS = {"coverage": _coverage_lines, "search": _search_lines, "totals": _totals_lines}
 
 
-def render(result: dict[str, Any], as_json: bool) -> str:
+def format_output(result: dict[str, Any], as_json: bool) -> str:
     """The output of one command: compact text, or JSON for scripts."""
     if as_json:
         return json.dumps(result, ensure_ascii=False, indent=2)
@@ -283,7 +283,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except sqlite3.Error as exc:
         print(f"cannot read the database {path}: {exc}", file=sys.stderr)
         return 2
-    print(render(result, args.json))
+    print(format_output(result, args.json))
     return 0
 
 
