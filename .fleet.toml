@@ -13,11 +13,8 @@ extra_roots = []
 # [vendored] -- components copied byte-for-byte from project-scaffolding, with the
 # scaffold commit each came from. Re-vendor through /propagate-vendored, never by hand.
 [vendored]
-webhook_replay = { src = "src/webhook_replay.py", sha = "6eb88a26d3de361324c6af0d2e617a7de18a4b1c", dest = "src/webhook_replay.py" }
-safe_outbound = { src = "src/safe_outbound.py", sha = "6eb88a26d3de361324c6af0d2e617a7de18a4b1c", dest = "src/safe_outbound.py" }
 security_ratchet_doc = { src = "docs/security-ratchet.md", sha = "ed092e26e7588cd77ae80a376ab73d7d0eb663cf", dest = "docs/security-ratchet.md" }
 box_lock_gate = { src = "scripts/box_lock_gate.ps1", sha = "de5b351ecbc58f0908bc1cbdcdf76fd41f36005d", dest = "scripts/box_lock_gate.ps1" }
-schema_routes = { src = "src/schema_routes.py", sha = "b2aee10ff3db033495dc535e6993ec6a331b98b6", dest = "src/schema_routes.py" }
 data-structure = { src = "app/webapp/static/_vendored/data-structure", sha = "b2aee10ff3db033495dc535e6993ec6a331b98b6", dest = "assets/data_structure_view/_vendored/data-structure" }
 card = { src = "app/webapp/static/_vendored/card", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/card" }
 modal = { src = "app/webapp/static/_vendored/modal", sha = "01922b364a39ee759cf096685402dd19d2370182", dest = "assets/data_structure_view/_vendored/modal" }
@@ -210,6 +207,8 @@ exclude  = ["LICENSE"]
 # A listed tool that is not installed is exit 3 (not run), never a pass. semgrep
 # and pip-audit are isolated tools on PATH, not packages of this venv.
 # Mechanism + limits: docs/security-ratchet.md.
+# CVE-2026-137940 (pillow) is accepted in the baseline by the owner: the affected
+# ImageMath module is not used here. Remove the entry once Pillow ships a fixed release.
 [security_ratchet]
 enabled  = true
 baseline = ".ratchets/security.json"
@@ -226,3 +225,12 @@ forge      = "github"
 remote     = "origin"
 base       = "main"
 gate       = ["{python}", "-m", "fleet_ratchets.run_ratchets"]
+
+# Bumps the fleet-helpers pin; project-scaffolding's docs/helpers-package.md.
+[helpers_update]
+enabled    = true
+auto_merge = false
+forge      = "github"
+remote     = "origin"
+base       = "main"
+gate       = ["{python}", "-m", "pytest", "-q", "tests", "--ignore=tests/e2e"]
