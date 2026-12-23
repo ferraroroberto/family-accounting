@@ -3,7 +3,11 @@ from pathlib import Path
 
 import pytest
 
-from src.classifier import classify_contribution, classify_description, classify_full
+from src.rules.classifier import (
+    classify_contribution,
+    classify_description,
+    classify_full,
+)
 
 
 @pytest.fixture

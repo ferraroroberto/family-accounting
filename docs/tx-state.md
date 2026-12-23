@@ -2,7 +2,7 @@
 
 Every stored transaction has a classification mode: did a keyword put it in its category, is it a partner contribution, was it pinned by hand, was the pin released. No column holds that mode. Five columns hold it together (`category`, `direction`, `rule`, `partner`, `manual_override`), and four writers set them: the classifier at import, `reclassify_all`, `set_manual_override` and `clear_manual_override`.
 
-`src/tx_state.py` declares the mode once. `TxState` is the closed set of states and `derive_tx_state(row)` is the only function that maps the five columns to one of them. It is also declared in `.fleet.toml` as the `tx_classification` machine, which tells the conventions ratchet that this module owns the state and that any other module re-spelling it is a finding.
+`src/store/tx_state.py` declares the mode once. `TxState` is the closed set of states and `derive_tx_state(row)` is the only function that maps the five columns to one of them. It is also declared in `.fleet.toml` as the `tx_classification` machine, which tells the conventions ratchet that this module owns the state and that any other module re-spelling it is a finding.
 
 ## Why it is declared
 
@@ -37,9 +37,9 @@ Readers ask a predicate over the state, never a column:
 | Reader | Predicate | Meaning |
 |---|---|---|
 | `app/dashboard.py` `_split_joint_frames` | `is_partner_contribution` | stored in the contribution category |
-| `src/reports.py` `monthly_compensation_report`, contribution rows | `is_partner_contribution` | stored in the contribution category |
-| `src/reports.py` `monthly_compensation_report`, expense rows | not `is_contribution_direction` | stored with the contribution direction is not an expense |
-| `src/calculator.py` `share_for_transaction_row` | `is_contribution_direction` | stored with the contribution direction is split 50/50 |
+| `src/rules/reports.py` `monthly_compensation_report`, contribution rows | `is_partner_contribution` | stored in the contribution category |
+| `src/rules/reports.py` `monthly_compensation_report`, expense rows | not `is_contribution_direction` | stored with the contribution direction is not an expense |
+| `src/rules/calculator.py` `share_for_transaction_row` | `is_contribution_direction` | stored with the contribution direction is split 50/50 |
 | `app/dashboard.py` ambiguity caption | `count_ambiguous` | contributions with no partner, released rows, unknown rows |
 
 The two predicates differ on exactly the unsorted joint inflows, which is the disagreement the state makes visible. `tx_states(df)` derives the state of every row of a frame, on the frame's index. A new reader calls these; it does not test `category == "contribution"` or `direction == "contribution"` itself. A mode that needs a fact the columns do not carry adds it to `derive_tx_state`, not to a reader.

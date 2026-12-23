@@ -11,7 +11,7 @@ import streamlit as st
 import streamlit.components.v1 as components
 
 from src.config_manager import project_root
-from src.data_structure import schema_payload
+from src.store.data_structure import schema_payload
 
 _FRONTEND = project_root() / "assets" / "data_structure_view"
 _KEY = "data_structure_view"

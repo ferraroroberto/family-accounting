@@ -10,14 +10,14 @@ from pathlib import Path
 
 import pytest
 
-from src.database import (
+from src.query import main, open_database
+from src.store.database import (
     assign_hashes,
     connect,
     init_db,
     insert_transactions,
     log_import,
 )
-from src.query import main, open_database
 
 
 def _row(source: str, day: str, amount: float, description: str, **extra: object) -> dict:

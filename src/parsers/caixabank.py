@@ -25,7 +25,7 @@ from typing import Any, Protocol
 import xlrd
 from xlrd.sheet import Sheet as XlrdSheet
 
-from src.cb_columns import cb_null_row
+from src.store.cb_columns import cb_null_row
 
 # ---------------------------------------------------------------------------
 # Cell value helpers

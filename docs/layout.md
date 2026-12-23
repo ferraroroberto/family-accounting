@@ -15,18 +15,20 @@ family-accounting/
 │   └── _tx_view.py             # transaction-view helpers shared by the Dashboard and Configuration tabs
 │
 ├── src/                        # business logic — never imports streamlit or app
-│   ├── calculator.py           # share formulas and compensation math
-│   ├── classifier.py           # keyword-based transaction classifier
 │   ├── config_manager.py       # load / validate / save config.json
-│   ├── database.py             # SQLite schema, queries, migrations
-│   ├── data_structure.py       # which SQLite files the Data structure view shows
-│   ├── cb_columns.py           # the cb_* CaixaBank columns, defined once for schema, insert and parser
 │   ├── ingest.py               # orchestrate parse → classify → insert
-│   ├── reports.py              # monthly compensation report
 │   ├── query.py                # read-only transaction queries, run as `python -m src.query`
-│   ├── tx_state.py             # the classification state of a stored transaction: TxState and derive_tx_state
 │   ├── logger.py               # shared logging setup
 │   ├── write_guard.py          # runtime check that a caller-supplied write path is not under a code folder
+│   ├── store/                  # stored data: database, schema and row state
+│   │   ├── database.py             # SQLite schema, queries, migrations
+│   │   ├── cb_columns.py           # the cb_* CaixaBank columns, defined once for schema, insert and parser
+│   │   ├── data_structure.py       # which SQLite files the Data structure view shows
+│   │   └── tx_state.py             # the classification state of a stored transaction: TxState and derive_tx_state
+│   ├── rules/                  # classification, share formulas and the monthly report
+│   │   ├── calculator.py           # share formulas and compensation math
+│   │   ├── classifier.py           # keyword-based transaction classifier
+│   │   └── reports.py              # monthly compensation report
 │   └── parsers/                # one module per bank export format (caixabank, revolut)
 │
 ├── scripts/                    # CLI entry points, the gate and the vendored ratchet

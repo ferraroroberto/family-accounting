@@ -10,7 +10,7 @@ import pandas as pd
 import pytest
 
 from app.dashboard import _ambiguous_notice
-from src.database import (
+from src.store.database import (
     assign_hashes,
     clear_manual_override,
     connect,
@@ -19,7 +19,7 @@ from src.database import (
     reclassify_all,
     set_manual_override,
 )
-from src.tx_state import (
+from src.store.tx_state import (
     AmbiguousCounts,
     TxState,
     count_ambiguous,

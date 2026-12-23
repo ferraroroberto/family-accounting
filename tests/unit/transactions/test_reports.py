@@ -4,7 +4,7 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
-from src.reports import monthly_compensation_report
+from src.rules.reports import monthly_compensation_report
 
 
 @pytest.fixture

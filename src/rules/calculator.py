@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.tx_state import TxState, is_contribution_direction
+from src.store.tx_state import TxState, is_contribution_direction
 
 
 def income_ratio(config: dict[str, Any]) -> tuple[float, float]:

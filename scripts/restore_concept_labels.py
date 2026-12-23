@@ -24,7 +24,10 @@ from pathlib import Path
 from typing import Any
 
 from src.config_manager import load_config
-from src.database import (
+from src.ingest import reclassify_database
+from src.logger import get_logger
+from src.parsers.caixabank import _description_from_cc, concept_label
+from src.store.database import (
     _discriminator_source,
     _utc_now_iso,
     connect,
@@ -32,9 +35,6 @@ from src.database import (
     init_db,
     transaction_hash,
 )
-from src.ingest import reclassify_database
-from src.logger import get_logger
-from src.parsers.caixabank import _description_from_cc, concept_label
 
 log = get_logger(__name__)
 

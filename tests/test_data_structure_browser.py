@@ -21,7 +21,7 @@ from pathlib import Path
 import pytest
 from playwright.sync_api import Browser, FrameLocator, Page, expect, sync_playwright
 
-from src.database import connect, init_db
+from src.store.database import connect, init_db
 
 ROOT = Path(__file__).resolve().parents[1]
 ROW_MARKER = "zz-row-marker-never-shown"
@@ -33,7 +33,7 @@ import os
 from pathlib import Path
 
 import src.config_manager as config_manager
-import src.database as database
+import src.store.database as database
 
 database.default_db_path = lambda: Path(os.environ["APP_TEST_DB"])
 config_manager.default_config_path = lambda: Path(os.environ["APP_TEST_CONFIG"])

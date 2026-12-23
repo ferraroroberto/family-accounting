@@ -3,14 +3,14 @@ from pathlib import Path
 
 import pytest
 
-from src.calculator import (
+from src.rules.calculator import (
     income_ratio,
     monthly_category_compensation,
     net_ideal_vs_joint_50_50,
     share_for_category,
     share_for_transaction_row,
 )
-from src.tx_state import TxState
+from src.store.tx_state import TxState
 
 
 def test_income_ratio_sums_one() -> None:

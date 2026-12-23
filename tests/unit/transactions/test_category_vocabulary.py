@@ -5,7 +5,7 @@ from __future__ import annotations
 import re
 from pathlib import Path
 
-from src.classifier import ALL_CATEGORIES, RULE_CATEGORIES
+from src.rules.classifier import ALL_CATEGORIES, RULE_CATEGORIES
 
 ROOT = Path(__file__).resolve().parents[3]
 CODE_FOLDERS = ("app", "src", "scripts")
@@ -28,7 +28,7 @@ def test_category_list_is_spelled_out_only_in_the_classifier() -> None:
         p.relative_to(ROOT).as_posix()
         for p in _python_files()
         if RESPELLED.search(p.read_text(encoding="utf-8"))
-        and p.relative_to(ROOT).as_posix() != "src/classifier.py"
+        and p.relative_to(ROOT).as_posix() != "src/rules/classifier.py"
     ]
     assert offenders == []
 
@@ -39,4 +39,4 @@ def test_utc_stamp_is_built_only_by_the_database_helper() -> None:
         for p in _python_files()
         if RAW_UTC_STAMP in p.read_text(encoding="utf-8")
     ]
-    assert offenders == ["src/database.py"]
+    assert offenders == ["src/store/database.py"]

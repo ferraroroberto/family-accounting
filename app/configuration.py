@@ -16,21 +16,21 @@ from app.data_loader import (
     clear_data_caches,
     get_config,
 )
-from src.classifier import ALL_CATEGORIES, RULE_CATEGORIES
 from src.config_manager import (
     default_config_path,
     load_config,
     partner_names,
     save_config,
 )
-from src.database import (
+from src.ingest import reclassify_database
+from src.rules.classifier import ALL_CATEGORIES, RULE_CATEGORIES
+from src.store.database import (
     clear_manual_override,
     connect,
     default_db_path,
     list_manual_overrides,
     set_manual_override,
 )
-from src.ingest import reclassify_database
 
 # Rows shown in the filtered transaction tables (newest first).
 _TABLE_ROW_CAP = 500

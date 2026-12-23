@@ -8,9 +8,9 @@ from pathlib import Path
 from openpyxl import Workbook
 
 from scripts.restore_concept_labels import restore_labels
-from src.database import connect, init_db, insert_transactions
 from src.ingest import load_and_parse_source
 from src.parsers.caixabank import concept_label
+from src.store.database import connect, init_db, insert_transactions
 
 _HEADER = [
     "Oficina", "Divisa", "F. Operación", "F. Valor",
@@ -67,7 +67,7 @@ def _store_new_format_row(conn: sqlite3.Connection, tmp_path: Path) -> None:
     (row,) = _parse(tmp_path, "new.xlsx", [_card_row("EXAMPLE SHOP", "", 100.0)])
     row["description"] = "example shop"
     row["manual_override"] = 0
-    from src.database import assign_hashes
+    from src.store.database import assign_hashes
 
     assign_hashes([row])
     insert_transactions(conn, [row])

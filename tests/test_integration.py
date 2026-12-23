@@ -6,10 +6,10 @@ from pathlib import Path
 
 import pytest
 
-from src.classifier import classify_full
 from src.config_manager import load_config
-from src.database import connect, count_transactions, init_db, reclassify_all
 from src.ingest import import_all_configured
+from src.rules.classifier import classify_full
+from src.store.database import connect, count_transactions, init_db, reclassify_all
 
 ROOT = Path(__file__).resolve().parents[1]
 

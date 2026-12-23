@@ -12,8 +12,8 @@ from datetime import date
 from pathlib import Path
 from typing import Any
 
-from src.cb_columns import CB_COLUMN_NAMES
-from src.database import connect_readonly, default_db_path
+from src.store.cb_columns import CB_COLUMN_NAMES
+from src.store.database import connect_readonly, default_db_path
 
 DEFAULT_LIMIT = 50
 

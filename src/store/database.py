@@ -9,10 +9,10 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from src.cb_columns import CB_COLUMN_NAMES, CB_DETAIL_COLS
-from src.classifier import classify_direction
 from src.config_manager import project_root
 from src.logger import get_logger
+from src.rules.classifier import classify_direction
+from src.store.cb_columns import CB_COLUMN_NAMES, CB_DETAIL_COLS
 from src.write_guard import outside_code_folders
 
 log = get_logger(__name__)

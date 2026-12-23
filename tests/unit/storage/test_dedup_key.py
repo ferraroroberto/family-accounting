@@ -6,13 +6,13 @@ import hashlib
 import sqlite3
 from pathlib import Path
 
-from src.database import (
+from src.ingest import load_and_parse_source
+from src.store.database import (
     connect,
     init_db,
     insert_transactions,
     transaction_hash,
 )
-from src.ingest import load_and_parse_source
 
 _HEADER = "Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance\n"
 
@@ -55,7 +55,7 @@ def test_overlapping_export_adds_nothing(tmp_path: Path) -> None:
 
 
 def test_rows_without_balance_are_told_apart_by_occurrence() -> None:
-    from src.database import assign_hashes
+    from src.store.database import assign_hashes
 
     def rows() -> list[dict]:
         return [
