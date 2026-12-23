@@ -9,7 +9,7 @@ import streamlit as st
 
 from app._tx_view import load_transactions_df
 from src.config_manager import default_config_path, load_config
-from src.database import connect, init_db
+from src.store.database import connect, init_db
 
 
 @st.cache_data(show_spinner=False)

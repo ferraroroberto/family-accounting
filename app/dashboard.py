@@ -13,12 +13,12 @@ import streamlit as st
 
 from app._tx_view import enrich_transactions_split
 from app.data_loader import cached_transactions_df, get_config
-from src.calculator import share_for_category
-from src.classifier import RULE_CATEGORIES
 from src.config_manager import partner_names
-from src.database import default_db_path
-from src.reports import monthly_compensation_report
-from src.tx_state import (
+from src.rules.calculator import share_for_category
+from src.rules.classifier import RULE_CATEGORIES
+from src.rules.reports import monthly_compensation_report
+from src.store.database import default_db_path
+from src.store.tx_state import (
     AmbiguousCounts,
     count_ambiguous,
     is_partner_contribution,

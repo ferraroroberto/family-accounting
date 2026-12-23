@@ -7,7 +7,7 @@ import streamlit as st
 from app import configuration, dashboard, import_data
 from app.data_loader import get_config
 from src.config_manager import default_config_path, partner_names
-from src.database import (
+from src.store.database import (
     connect,
     default_db_path,
     init_db,

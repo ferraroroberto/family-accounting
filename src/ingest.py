@@ -6,9 +6,12 @@ from collections import Counter
 from pathlib import Path
 from typing import Any
 
-from src.classifier import classify_full
 from src.config_manager import load_config, resolve_source_file
-from src.database import (
+from src.logger import get_logger
+from src.parsers.caixabank import parse_caixabank_file
+from src.parsers.revolut import parse_revolut_csv
+from src.rules.classifier import classify_full
+from src.store.database import (
     assign_hashes,
     backfill_account_type_from_config,
     connect,
@@ -18,9 +21,6 @@ from src.database import (
     log_import,
     reclassify_all,
 )
-from src.logger import get_logger
-from src.parsers.caixabank import parse_caixabank_file
-from src.parsers.revolut import parse_revolut_csv
 
 log = get_logger(__name__)
 

@@ -137,8 +137,8 @@ rules    = ["no-window", "logging-not-print", "no-drive-path", "subprocess-timeo
 # A raw connect skips the default database path and the row factory.
 [[conventions_ratchet.must_use]]
 call   = "sqlite3.connect"
-helper = ["src/database.py"]
-why    = "src/database.py is the one SQLite connection helper (default path, row factory)"
+helper = ["src/store/database.py"]
+why    = "src/store/database.py is the one SQLite connection helper (default path, row factory)"
 
 # [runtime_write_ratchet] -- fleet_ratchets.runtime_write_ratchet fails when a tracked
 # Python file gains a write target (open for writing, Path.write_*, mkdir, a log
@@ -158,11 +158,11 @@ safe_calls = ["outside_code_folders"]
 # [[state_machines]] -- a lifecycle declared in one module, so the conventions ratchet's state
 # rules stop reporting that module and keep reporting any other one that re-derives it. The
 # classification mode of a stored transaction is held by five columns (category, direction,
-# rule, partner, manual_override); src/tx_state.py names every state and derives it. Reader
+# rule, partner, manual_override); src/store/tx_state.py names every state and derives it. Reader
 # modules ask the derived state; docs/tx-state.md has the state table.
 [[state_machines]]
 name   = "tx_classification"
-module = "src/tx_state.py"
+module = "src/store/tx_state.py"
 type   = "TxState"
 derive = "derive_tx_state"
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from src.config_manager import project_root, save_config
-from src.database import connect
+from src.store.database import connect
 from src.write_guard import outside_code_folders
 
 

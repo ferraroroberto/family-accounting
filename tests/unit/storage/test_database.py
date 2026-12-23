@@ -4,14 +4,14 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from src.database import (
+from src.ingest import _build_source_account_type_map
+from src.store.database import (
     backfill_account_type_from_config,
     connect,
     init_db,
     insert_transactions,
     transaction_hash,
 )
-from src.ingest import _build_source_account_type_map
 
 # ---------------------------------------------------------------------------
 # Helpers
@@ -173,7 +173,7 @@ def test_build_source_map_missing_account_key_defaults_to_joint() -> None:
 
 def test_manual_override_pins_a_row_against_reclassification(tmp_path) -> None:
     """A pinned row keeps its category no matter what the classifier would say."""
-    from src.database import (
+    from src.store.database import (
         clear_manual_override,
         connect,
         init_db,
@@ -216,7 +216,7 @@ def test_manual_override_pins_a_row_against_reclassification(tmp_path) -> None:
 
 
 def test_manual_override_on_missing_row_returns_false(tmp_path) -> None:
-    from src.database import connect, init_db, set_manual_override
+    from src.store.database import connect, init_db, set_manual_override
 
     conn = connect(tmp_path / "t.db")
     init_db(conn)
@@ -226,8 +226,8 @@ def test_manual_override_on_missing_row_returns_false(tmp_path) -> None:
 
 def test_cb_columns_have_one_source_for_schema_insert_and_null_skeleton(tmp_path) -> None:
     """The DDL, the INSERT column list and the parser skeleton all follow CB_DETAIL_COLS."""
-    from src.cb_columns import CB_COLUMN_NAMES, CB_DETAIL_COLS, cb_null_row
-    from src.database import _INSERT_COLS, _INSERT_SQL, connect, init_db
+    from src.store.cb_columns import CB_COLUMN_NAMES, CB_DETAIL_COLS, cb_null_row
+    from src.store.database import _INSERT_COLS, _INSERT_SQL, connect, init_db
 
     conn = connect(tmp_path / "t.db")
     init_db(conn)
@@ -243,8 +243,8 @@ def test_cb_columns_have_one_source_for_schema_insert_and_null_skeleton(tmp_path
 
 def test_manual_override_direction_matches_the_classifier(tmp_path) -> None:
     """A pinned row gets the direction classify_direction gives, for joint and personal accounts."""
-    from src.classifier import classify_direction
-    from src.database import (
+    from src.rules.classifier import classify_direction
+    from src.store.database import (
         connect,
         init_db,
         insert_transactions,
@@ -285,8 +285,8 @@ CREATE TABLE transactions (
 
 def test_init_db_upgrades_a_legacy_table_in_one_pass(tmp_path) -> None:
     """A table from before rule, account_type and the cb_* columns gains all of them, data intact."""
-    from src.cb_columns import CB_COLUMN_NAMES
-    from src.database import connect, init_db, transaction_hash
+    from src.store.cb_columns import CB_COLUMN_NAMES
+    from src.store.database import connect, init_db, transaction_hash
 
     conn = connect(tmp_path / "legacy.db")
     conn.executescript(_LEGACY_SCHEMA)
@@ -311,7 +311,7 @@ def test_init_db_upgrades_a_legacy_table_in_one_pass(tmp_path) -> None:
 
 def test_new_schema_has_no_extra_json_and_a_legacy_one_still_accepts_inserts(tmp_path) -> None:
     """Nothing writes extra_json: a fresh DB omits it, an old DB keeps the unused NULL column."""
-    from src.database import connect, init_db, insert_transactions
+    from src.store.database import connect, init_db, insert_transactions
 
     row = {
         "source": "cb", "date": "2024-01-05", "description": "coffee", "amount": -10.0,

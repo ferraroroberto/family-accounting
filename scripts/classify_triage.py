@@ -23,8 +23,8 @@ import sqlite3
 import sys
 from typing import Any
 
-from src.classifier import RULE_CATEGORIES
-from src.database import connect, default_db_path
+from src.rules.classifier import RULE_CATEGORIES
+from src.store.database import connect, default_db_path
 
 
 def _rows(conn: sqlite3.Connection) -> list[tuple[str, str, float, str]]:
@@ -143,7 +143,7 @@ def compensation(conn: sqlite3.Connection, months: int) -> None:
     import pandas as pd
 
     from src.config_manager import load_config, partner_names
-    from src.reports import monthly_compensation_report
+    from src.rules.reports import monthly_compensation_report
 
     cfg = load_config()
     df = pd.read_sql("SELECT * FROM transactions WHERE account_type = 'joint'", conn)

@@ -9,8 +9,8 @@ from __future__ import annotations
 
 from typing import Any
 
-from src.database import default_db_path
 from src.schema_routes import SchemaDatabase, database_payload
+from src.store.database import default_db_path
 
 
 def schema_databases() -> list[SchemaDatabase]:

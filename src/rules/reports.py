@@ -6,10 +6,14 @@ from typing import Any
 
 import pandas as pd
 
-from src.calculator import monthly_category_compensation
-from src.classifier import RULE_CATEGORIES
 from src.config_manager import partner_names
-from src.tx_state import is_contribution_direction, is_partner_contribution, tx_states
+from src.rules.calculator import monthly_category_compensation
+from src.rules.classifier import RULE_CATEGORIES
+from src.store.tx_state import (
+    is_contribution_direction,
+    is_partner_contribution,
+    tx_states,
+)
 
 
 def _contributions_comp_for_month(contrib: pd.DataFrame, ym: str) -> float:

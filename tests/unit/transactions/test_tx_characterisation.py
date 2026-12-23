@@ -2,7 +2,7 @@
 
 The fixture is built through the real write paths (classifier, insert, pin, release),
 so each row kind is one the app can really store. The expected values below were
-recorded from the code before the readers moved onto ``src/tx_state.py`` and must not
+recorded from the code before the readers moved onto ``src/store/tx_state.py`` and must not
 change when they do: the monthly compensation report, the dashboard split frames and
 the per-row ideal split all keep their numbers.
 """
@@ -18,8 +18,9 @@ import pytest
 
 from app._tx_view import enrich_transactions_split, load_transactions_df
 from app.dashboard import _split_joint_frames
-from src.classifier import classify_full
-from src.database import (
+from src.rules.classifier import classify_full
+from src.rules.reports import monthly_compensation_report
+from src.store.database import (
     assign_hashes,
     clear_manual_override,
     connect,
@@ -27,7 +28,6 @@ from src.database import (
     insert_transactions,
     set_manual_override,
 )
-from src.reports import monthly_compensation_report
 
 CFG: dict[str, Any] = {
     "partners": {

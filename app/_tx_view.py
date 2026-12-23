@@ -12,8 +12,8 @@ import sqlite3
 
 import pandas as pd
 
-from src.calculator import net_ideal_vs_joint_50_50, share_for_transaction_row
-from src.tx_state import tx_states
+from src.rules.calculator import net_ideal_vs_joint_50_50, share_for_transaction_row
+from src.store.tx_state import tx_states
 
 
 def load_transactions_df(conn: sqlite3.Connection) -> pd.DataFrame:
