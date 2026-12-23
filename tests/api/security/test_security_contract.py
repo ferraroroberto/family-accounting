@@ -3,7 +3,7 @@
 The app is a Streamlit page over a local SQLite file and bank-statement imports. It fetches no URL,
 receives no webhook and mints no socket ticket, so each control is exempt below with the reason, and
 ``test_the_exempt_surfaces_stay_absent`` fails the day one of those surfaces appears, so an exemption
-cannot outlive the fact it rests on. Contract: docs/security-ratchet.md ("Safe remote control").
+cannot outlive the fact it rests on. Contract: docs/ratchets/safety/security-ratchet.md ("Safe remote control").
 """
 
 from __future__ import annotations
@@ -11,7 +11,7 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(__file__).resolve().parents[3]
 
 # security-contract-exempt: redirect: the app never fetches a URL that a request, a payload or a stored setting names; its only network use is the local Streamlit server
 # security-contract-exempt: replay: the app exposes no webhook or signed-delivery route; Streamlit's own endpoints are the framework's and take no signed deliveries

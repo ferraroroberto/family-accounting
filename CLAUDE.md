@@ -22,19 +22,19 @@ See `README.md` for setup, layout, and usage.
 
 Each is a stage of `scripts/verify-before-ship.ps1` (its header lists every stage) running a vendored script, configured in its `.fleet.toml` table; the rule, its exit codes and how to fix a hit are in `docs/<name>-ratchet.md`. Every baseline except the personal data one is empty: fix a finding rather than recording it.
 
-- `[static_ratchet]` (`fleet_ratchets.static_ratchet`): `docs/static-ratchet.md`. Needs Node (`npx`) and `ruff` in `.venv`.
-- `[comment_ratchet]` (`fleet_ratchets.comment_ratchet`): `docs/comment-ratchet.md`.
-- `[docs_ratchet]` (`fleet_ratchets.docs_ratchet`): `docs/docs-ratchet.md`.
-- `[structure_ratchet]` (`fleet_ratchets.structure_ratchet`): `docs/structure-ratchet.md`. Shape `streamlit`; split a long function into named helpers in the same module. Where code goes: `docs/layout.md`.
-- `[instruction_ratchet]` (`fleet_ratchets.instruction_ratchet`): `docs/instruction-ratchet.md`.
-- `[doc_refs_ratchet]` (`fleet_ratchets.doc_refs_ratchet`): `docs/doc-refs-ratchet.md`.
-- `[dead_code_ratchet]` (`fleet_ratchets.dead_code_ratchet`): `docs/dead-code-ratchet.md`.
-- `[conventions_ratchet]` (`fleet_ratchets.conventions_ratchet`): `docs/conventions-ratchet.md`. Enabled rules: `no-window`, `logging-not-print`, `no-drive-path`, `subprocess-timeout`, `browser-per-iteration`, `state-literal`, `state-set-repeat`, `state-write`, `path-sep`, `launcher-tmp-ignored`. The state rules keep the classification state derived and written only in `src/tx_state.py` (`docs/tx-state.md`); command-line modules are exempt from `logging-not-print`; `secret-compare` and `git-wrapper` stay off because the repo has no such helper.
-- `[runtime_write_ratchet]` (`fleet_ratchets.runtime_write_ratchet`): `docs/runtime-write-ratchet.md`. The gate brackets pytest with its `--snapshot` and `--probe` stages.
-- `[request_budget_ratchet]` (`fleet_ratchets.request_budget_ratchet`): `docs/request-budget-ratchet.md`. A Streamlit app whose only browser JavaScript is the Data structure frame, which does not poll: the baseline is empty and `scan-per-request` is off.
-- `[personal_data_ratchet]` (`fleet_ratchets.personal_data_ratchet`): `docs/personal-data-ratchet.md`. The baseline records existing hits and may only shrink; `LICENSE` is excluded.
-- `[glossary_ratchet]` (`fleet_ratchets.glossary_ratchet`): `docs/glossary-ratchet.md`.
-- `[security_ratchet]` (`fleet_ratchets.security_ratchet`): `docs/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
+- `[static_ratchet]` (`fleet_ratchets.static_ratchet`): `docs/ratchets/code/static-ratchet.md`. Needs Node (`npx`) and `ruff` in `.venv`.
+- `[comment_ratchet]` (`fleet_ratchets.comment_ratchet`): `docs/ratchets/code/comment-ratchet.md`.
+- `[docs_ratchet]` (`fleet_ratchets.docs_ratchet`): `docs/ratchets/writing/docs-ratchet.md`.
+- `[structure_ratchet]` (`fleet_ratchets.structure_ratchet`): `docs/ratchets/code/structure-ratchet.md`. Shape `streamlit`; split a long function into named helpers in the same module. Where code goes: `docs/layout.md`.
+- `[instruction_ratchet]` (`fleet_ratchets.instruction_ratchet`): `docs/ratchets/writing/instruction-ratchet.md`.
+- `[doc_refs_ratchet]` (`fleet_ratchets.doc_refs_ratchet`): `docs/ratchets/writing/doc-refs-ratchet.md`.
+- `[dead_code_ratchet]` (`fleet_ratchets.dead_code_ratchet`): `docs/ratchets/code/dead-code-ratchet.md`.
+- `[conventions_ratchet]` (`fleet_ratchets.conventions_ratchet`): `docs/ratchets/code/conventions-ratchet.md`. Enabled rules: `no-window`, `logging-not-print`, `no-drive-path`, `subprocess-timeout`, `browser-per-iteration`, `state-literal`, `state-set-repeat`, `state-write`, `path-sep`, `launcher-tmp-ignored`. The state rules keep the classification state derived and written only in `src/tx_state.py` (`docs/tx-state.md`); command-line modules are exempt from `logging-not-print`; `secret-compare` and `git-wrapper` stay off because the repo has no such helper.
+- `[runtime_write_ratchet]` (`fleet_ratchets.runtime_write_ratchet`): `docs/ratchets/safety/runtime-write-ratchet.md`. The gate brackets pytest with its `--snapshot` and `--probe` stages.
+- `[request_budget_ratchet]` (`fleet_ratchets.request_budget_ratchet`): `docs/ratchets/web/request-budget-ratchet.md`. A Streamlit app whose only browser JavaScript is the Data structure frame, which does not poll: the baseline is empty and `scan-per-request` is off.
+- `[personal_data_ratchet]` (`fleet_ratchets.personal_data_ratchet`): `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and may only shrink; `LICENSE` is excluded.
+- `[glossary_ratchet]` (`fleet_ratchets.glossary_ratchet`): `docs/ratchets/writing/glossary-ratchet.md`.
+- `[security_ratchet]` (`fleet_ratchets.security_ratchet`): `docs/ratchets/safety/security-ratchet.md`. semgrep and pip-audit are isolated tools on `PATH`.
 ## Internal architecture
 
 [`docs/architecture.mmd`](docs/architecture.mmd) is a hand-authored Mermaid diagram of this repo's own internal structure (the `app/` UI package, the `src/` business logic, the two bank parsers, `config.json`/`data/expenses.db` as data stores, `tests/`) — the per-repo counterpart to `ferraroroberto/fleet-config`'s fleet-wide `/system-map`. Update it in the same PR as any material structural change (a module added/moved/renamed, a new parser, a new table/column, a new UI tab) — same anti-staleness contract as a `.fleet.toml` `description` field. It is not auto-generated and not covered by the `pytest` suite.
