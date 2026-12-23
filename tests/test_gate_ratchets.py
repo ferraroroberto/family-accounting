@@ -36,7 +36,8 @@ def _gate_ratchets() -> list[str]:
 def test_docs_name_every_gate_ratchet(name: str) -> None:
     # A ship that fails on a ratchet the docs never mention is undiagnosable, so the
     # agent rubric must point at the rule page of every stage the gate runs.
-    page = f"docs/{name.removesuffix('_ratchet').replace('_', '-')}-ratchet.md"
+    stem = name.removesuffix('_ratchet').replace('_', '-')
+    page = next((ROOT / "docs" / "ratchets").glob(f"*/{stem}-ratchet.md")).relative_to(ROOT).as_posix()
     assert page in (ROOT / "CLAUDE.md").read_text(encoding="utf-8")
 
 def test_claude_md_names_every_enabled_convention_rule(fleet: dict) -> None:
