@@ -14,7 +14,7 @@
 
 'use strict';
 
-import { showToast, hideToast } from '../toast/toast.js';
+import { showToast, hideToast } from '../../surfaces/toast/toast.js';
 
 /** The text of whatever `work` threw. */
 function errorText(err) {

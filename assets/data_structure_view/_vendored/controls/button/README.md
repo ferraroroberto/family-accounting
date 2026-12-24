@@ -5,7 +5,7 @@ The fleet's canonical **button**: four tiers covering every action, settled by t
 - `.button-primary` — solid `accent-fill`. The one main action per view.
 - `.button-tint` — accent-soft fill, `accent-text` text, soft accent border. Secondary emphasis. **A tint is not a ghost.**
 - `.button-ghost` — transparent fill, hairline border, muted text. Quiet tertiary actions. **Ghost means transparent** — a tinted fill is a tint, never a "ghost".
-- `.button-surface` — the control fill (`--input-bg`: `card-off` in light, `border-muted` `#21262d` in dark, never a black well) at control height; the dark label is `--ink` (`fg`, 12.88:1), not `--muted` (4.08:1) (project-scaffolding#358). Labelled toolbar/utility buttons. A glyph-only control is not a button tier: it is [`icon-button/`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/icon-button), unpainted at rest.
+- `.button-surface` — the control fill (`--input-bg`: `card-off` in light, `border-muted` `#21262d` in dark, never a black well) at control height; the dark label is `--ink` (`fg`, 12.88:1), not `--muted` (4.08:1) (project-scaffolding#358). Labelled toolbar/utility buttons. A glyph-only control is not a button tier: it is [`icon-button/`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/icon-button), unpainted at rest.
 - `.button-tint.danger` — the **outlined** destructive recipe: transparent fill, `--danger-text` label, `--deficit` hairline border. Never a fill or tint, the final Delete of a confirm dialog included (design.md; project-scaffolding#379). The class keeps its historical name so apps' existing markup keeps working after a re-vendor; only its look changed.
 - Text on a tint is always the `*-text` token and the primary fills with `--accent-fill`: the base hue drops under AA on its own tint, and white on the dark base accent is 3.75:1.
 - One shared `:disabled` recipe applies to all four tiers  — the flat control-fill/line/muted trio, never opacity on a solid fill. The disabled fill is `--input-bg`: `card-off` in light, `border-muted` (`#21262d`) in dark, so a disabled button never reads as a black well on a dark card (project-scaffolding#356).
@@ -15,15 +15,15 @@ The fleet's canonical **button**: four tiers covering every action, settled by t
 | File | Role |
 | --- | --- |
 | `button.css` | Visual contract — the four tiers, the outlined danger variant, the shared disabled recipe, the busy state. References design tokens only. |
-| `busy.js` | `runBusy(button, work, opts)`: sets the busy state for a slow action, ignores a second tap in flight and reports the outcome through the [`toast`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/toast). |
+| `busy.js` | `runBusy(button, work, opts)`: sets the busy state for a slow action, ignores a second tap in flight and reports the outcome through the [`toast`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/surfaces/toast). |
 | `button.html` | Markup skeletons to copy and adapt. |
 
 ## How to vendor
 
-1. Copy this `button/` folder **verbatim** into your app's static dir (`app/webapp/static/_vendored/button/`). Do **not** edit `button.css` per-app.
+1. Copy this `button/` folder **verbatim** into your app's static dir (`app/webapp/static/_vendored/controls/button/`). Do **not** edit `button.css` per-app.
 2. Link the CSS and use the class that matches the action's weight:
    ```html
-   <link rel="stylesheet" href="/static/_vendored/button/button.css">
+   <link rel="stylesheet" href="/static/_vendored/controls/button/button.css">
    ```
 3. For a slow action, import `busy.js` and vendor `toast/` beside it (see "Busy state and `runBusy`").
 
@@ -55,7 +55,7 @@ A button that starts slow work (Refresh, Sync, Run, Save) shows it is working in
 `runBusy` owns the whole sequence, so an app never hand-rolls an in-flight flag:
 
 ```js
-import { runBusy } from '/static/_vendored/button/busy.js';
+import { runBusy } from '/static/_vendored/controls/button/busy.js';
 
 refreshBtn.addEventListener('click', () => runBusy(refreshBtn, () => api.refresh(), {
   start: 'Refreshing',          // optional: shown while the work runs
@@ -85,13 +85,13 @@ The design-review rule `INV-02` fails when one normalised action is drawn by mor
 | cancel (back out of a form or dialog without a verb) | `.button-ghost` | 12px / 600, 36px | Beside a commit in a footer |
 | dismiss (close a sheet, dialog, banner or toast) | `icon-button` with the `x` glyph | glyph only | The header corner of the sheet; never a labelled button |
 | destructive (delete, remove, discard, clear) | `.button-tint.danger` | 16px / 700, outlined | A dialog or confirm footer, a menu's danger item; on a list row it is an `icon-button danger` |
-| copy | `.button-surface` | 14px / 600, 36px | A labelled toolbar copy; inside a [`code-listing`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/code-listing) header it is the unpainted `icon-button` |
+| copy | `.button-surface` | 14px / 600, 36px | A labelled toolbar copy; inside a [`code-listing`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/surfaces/code-listing) header it is the unpainted `icon-button` |
 | refresh (reload, re-scan) | `.button-surface` | 14px / 600, 36px | A toolbar above the data it reloads |
 | edit | `icon-button` with the `pencil` glyph | glyph only | A row or card header verb |
-| filter | `icon-button` with the `sliders-horizontal` glyph | glyph only | Opens the filter sheet; a filter *field* above a list is the [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/action-row) one |
+| filter | `icon-button` with the `sliders-horizontal` glyph | glyph only | Opens the filter sheet; a filter *field* above a list is the [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/action-row) one |
 | search | `icon-button` with the `search` glyph | glyph only | The header verb that opens search; the submit inside the search field is a commit |
-| overflow menu | `icon-button` with the `ellipsis-vertical` glyph | glyph only | The row's kebab, opening [`row-menu`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/row-menu) |
-| row open | [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/action-row) button | row | The whole row is the tap target; a link row differs only in its element |
+| overflow menu | `icon-button` with the `ellipsis-vertical` glyph | glyph only | The row's kebab, opening [`row-menu`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/row-menu) |
+| row open | [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/action-row) button | row | The whole row is the tap target; a link row differs only in its element |
 
 Rules that follow from the table:
 
@@ -121,10 +121,10 @@ The design-review rule `INV-03` (button) lists every `<button>` that no vendored
 
 | Bespoke shape | Moves to |
 | --- | --- |
-| A whole-row tap target with a title and at most one context line (a session row, a type row, a file in a list, a filtered-out run with its reason) | [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/action-row) |
-| A single choice of 2–5 peers drawn as pills or toggles (`All`, `Needs checking`, `Checked`; a list's sort or grouping pair) | [`segmented`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/segmented) |
-| A native choice of 6+ options | [`select-native`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/select-native) |
-| A toggle chip: a pill with `aria-pressed` that joins or leaves a filter or a day set, count or label inside (store pills, weekday pills, a zone strip, search facets) | [`chip`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/chip) |
+| A whole-row tap target with a title and at most one context line (a session row, a type row, a file in a list, a filtered-out run with its reason) | [`action-row`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/action-row) |
+| A single choice of 2–5 peers drawn as pills or toggles (`All`, `Needs checking`, `Checked`; a list's sort or grouping pair) | [`segmented`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/segmented) |
+| A native choice of 6+ options | [`select-native`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/select-native) |
+| A toggle chip: a pill with `aria-pressed` that joins or leaves a filter or a day set, count or label inside (store pills, weekday pills, a zone strip, search facets) | [`chip`](https://github.com/ferraroroberto/project-scaffolding/tree/main/app/webapp/static/_vendored/controls/chip) |
 
 A row that carries a trailing chevron keeps it as it is: the chevron is not part of this mapping.
 
@@ -181,4 +181,4 @@ Define these CSS custom properties in your app's `:root` / `[data-theme="dark"]`
 
 ## Don't diverge
 
-`button.css` is vendored verbatim — to change a tier's recipe, change it **here in `project-scaffolding`** and re-vendor downstream. The modal's footer primary is a `.button-primary` (`_vendored/modal/` links this file; its `.detail-save-btn` only adds full width), so the spec's 48px height, never `--control-h` (#280), lives here once. If your own CSS declares the same selector this file touches (e.g. `.app`, `.card`), use longhand properties or a disjoint media condition — a shorthand property at equal specificity is decided by source order, and can silently override a rule you didn't intend to touch. Streamlit POC spikes are exempt.
+`button.css` is vendored verbatim — to change a tier's recipe, change it **here in `project-scaffolding`** and re-vendor downstream. The modal's footer primary is a `.button-primary` (`_vendored/surfaces/modal/` links this file; its `.detail-save-btn` only adds full width), so the spec's 48px height, never `--control-h` (#280), lives here once. If your own CSS declares the same selector this file touches (e.g. `.app`, `.card`), use longhand properties or a disjoint media condition — a shorthand property at equal specificity is decided by source order, and can silently override a rule you didn't intend to touch. Streamlit POC spikes are exempt.
