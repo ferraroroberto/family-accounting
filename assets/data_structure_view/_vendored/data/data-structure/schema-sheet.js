@@ -7,7 +7,7 @@
 
 'use strict';
 
-import { icon } from '../icons/icons.js';
+import { icon } from '../../shell/icons/icons.js';
 import { drawDiagram, layoutAll, layoutFocus } from './schema-diagram.js';
 import { linkColumns, mermaidText, countOf } from './schema-model.js';
 

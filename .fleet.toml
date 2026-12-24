@@ -15,15 +15,15 @@ extra_roots = []
 [vendored]
 security_ratchet_doc = { src = "docs/ratchets/safety/security-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/security-ratchet.md" }
 box_lock_gate = { src = "scripts/box_lock_gate.ps1", sha = "de5b351ecbc58f0908bc1cbdcdf76fd41f36005d", dest = "scripts/box_lock_gate.ps1" }
-data-structure = { src = "app/webapp/static/_vendored/data-structure", sha = "b2aee10ff3db033495dc535e6993ec6a331b98b6", dest = "assets/data_structure_view/_vendored/data-structure" }
-card = { src = "app/webapp/static/_vendored/card", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/card" }
-modal = { src = "app/webapp/static/_vendored/modal", sha = "01922b364a39ee759cf096685402dd19d2370182", dest = "assets/data_structure_view/_vendored/modal" }
-button = { src = "app/webapp/static/_vendored/button", sha = "480893038d0adb33031aa7cb388617cce0f39ea7", dest = "assets/data_structure_view/_vendored/button" }
-icon-button = { src = "app/webapp/static/_vendored/icon-button", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/icon-button" }
-segmented = { src = "app/webapp/static/_vendored/segmented", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/segmented" }
-settings-group = { src = "app/webapp/static/_vendored/settings-group", sha = "978ef661f001567a1df31c29a7f7a885b69de1a2", dest = "assets/data_structure_view/_vendored/settings-group" }
-color-scheme = { src = "app/webapp/static/_vendored/color-scheme", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/color-scheme" }
-icons = { src = "app/webapp/static/_vendored/icons", sha = "4bb5c213ef9a821b389ee5ee350b32205213e82d", dest = "assets/data_structure_view/_vendored/icons" }
+data-structure = { src = "app/webapp/static/_vendored/data/data-structure", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/data/data-structure" }
+card = { src = "app/webapp/static/_vendored/surfaces/card", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/card" }
+modal = { src = "app/webapp/static/_vendored/surfaces/modal", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/modal" }
+button = { src = "app/webapp/static/_vendored/controls/button", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/button" }
+icon-button = { src = "app/webapp/static/_vendored/controls/icon-button", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/icon-button" }
+segmented = { src = "app/webapp/static/_vendored/controls/segmented", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/segmented" }
+settings-group = { src = "app/webapp/static/_vendored/surfaces/settings-group", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/settings-group" }
+color-scheme = { src = "app/webapp/static/_vendored/shell/color-scheme", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/shell/color-scheme" }
+icons = { src = "app/webapp/static/_vendored/shell/icons", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/shell/icons" }
 
 # [structure_ratchet] -- the scaffold's baseline-and-ratchet layout stage. The gate
 # (scripts/verify-before-ship.ps1) runs fleet_ratchets.structure_ratchet, which fails when a

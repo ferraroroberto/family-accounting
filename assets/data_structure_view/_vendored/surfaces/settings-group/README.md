@@ -11,11 +11,11 @@ The fleet's **Settings page**: a full page opened from the header gear, never a 
 
 ## How to vendor
 
-1. Copy this `settings-group/` folder **verbatim** into your app's static dir (`app/webapp/static/_vendored/settings-group/`). Do **not** edit `settings-group.css` per-app.
+1. Copy this `settings-group/` folder **verbatim** into your app's static dir (`app/webapp/static/_vendored/surfaces/settings-group/`). Do **not** edit `settings-group.css` per-app.
 2. Vendor `card/`, `switch/`, `icon-button/`, `modal/`, `button/` and `icons/` too: a group is a `.card`, the inline boolean is the vendored switch, the close is an icon-button, a detail sheet is the vendored modal, its Done is `button-primary`, the glyphs come from the sprite.
 3. Link the CSS after `card.css`, `switch.css` and `modal.css`:
    ```html
-   <link rel="stylesheet" href="/static/_vendored/settings-group/settings-group.css">
+   <link rel="stylesheet" href="/static/_vendored/surfaces/settings-group/settings-group.css">
    ```
 4. Paste the skeleton once: the page `<dialog>` with its header, then one label + card per group, keeping the row variants you need. Open it with `showModal()` from the header gear and close it from its close button (Esc closes it too). Wire each control in your own JS (save as it changes, text and numbers on blur, with a `toast`).
 

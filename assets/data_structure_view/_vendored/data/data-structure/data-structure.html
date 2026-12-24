@@ -6,7 +6,7 @@
 <h3 class="settings-group-label" id="settingsDataStructureTitle">Data structure</h3>
 <section class="card settings-group" id="dataStructure" aria-labelledby="settingsDataStructureTitle" data-surface="settings.data-structure"></section>
 <script type="module">
-  import { initDataStructure } from '/static/_vendored/data-structure/data-structure.js';
+  import { initDataStructure } from '/static/_vendored/data/data-structure/data-structure.js';
   const structure = initDataStructure(document.getElementById('dataStructure'));
   // Read when Settings opens, never on a poll.
   document.getElementById('openSettings').addEventListener('click', () => structure.refresh());

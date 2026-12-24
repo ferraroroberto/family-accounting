@@ -202,14 +202,32 @@ EXPECTED_REPORT: dict[str, dict[str, float]] = {
 EXPECTED_NOTES: list[str] = ["Bob owes Alice", "Alice owes Bob", "Alice owes Bob"]
 EXPECTED_JOINT: list[str] = sorted(
     [
-        "contribution_a", "contribution_b", "default", "pinned", "pinned_contribution",
-        "pinned_contribution_no_partner", "pinned_unsorted_inflow", "released",
-        "released_contribution", "released_contribution_no_partner",
-        "released_unsorted_inflow", "ruled_food", "ruled_kids", "ruled_refund", "unknown",
+        "contribution_a",
+        "contribution_b",
+        "default",
+        "pinned",
+        "pinned_contribution",
+        "pinned_contribution_no_partner",
+        "pinned_unsorted_inflow",
+        "released",
+        "released_contribution",
+        "released_contribution_no_partner",
+        "released_unsorted_inflow",
+        "ruled_food",
+        "ruled_kids",
+        "ruled_refund",
+        "unknown",
         "unsorted_inflow",
     ]
 )
-EXPECTED_EXPENSES: list[str] = ["default", "pinned", "released", "ruled_food", "ruled_kids", "unknown"]
+EXPECTED_EXPENSES: list[str] = [
+    "default",
+    "pinned",
+    "released",
+    "ruled_food",
+    "ruled_kids",
+    "unknown",
+]
 EXPECTED_EXPENSE_TOTAL = 335.0
 EXPECTED_CONTRIB: list[str] = [
     "contribution_a", "contribution_b", "pinned_contribution",

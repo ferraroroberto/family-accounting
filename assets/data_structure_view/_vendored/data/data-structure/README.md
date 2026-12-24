@@ -16,7 +16,7 @@ Every app that keeps data in SQLite shows its structure the same way: a **Settin
 
 ## How to vendor
 
-1. Copy `src/schema_routes.py` into your `src/` and this `data-structure/` folder **verbatim** into your static dir (`app/webapp/static/_vendored/data-structure/`). It needs the vendored `settings-group`, `card`, `modal`, `button`, `icon-button`, `segmented` and `icons` folders beside it.
+1. Copy `src/schema_routes.py` into your `src/` and this `data-structure/` folder **verbatim** into your static dir (`app/webapp/static/_vendored/data/data-structure/`). It needs the vendored `settings-group`, `card`, `modal`, `button`, `icon-button`, `segmented` and `icons` folders beside it.
 2. Declare each database with the label its row shows, and mount the router behind the dependency your private routes use. Resolve the path exactly as the code that writes the file does:
    ```python
    from src.runtime_data import runtime_db_path
@@ -33,7 +33,7 @@ Every app that keeps data in SQLite shows its structure the same way: a **Settin
    Never pass `create=True` here: a file that is not there reads `Unknown`. An app that keeps labels in its config builds the same list from it, and one with its own thread pools or auth middleware calls `database_payload(database)` from its own route.
 3. Link the CSS after `modal.css`:
    ```html
-   <link rel="stylesheet" href="/static/_vendored/data-structure/data-structure.css">
+   <link rel="stylesheet" href="/static/_vendored/data/data-structure/data-structure.css">
    ```
 4. Paste the group from `data-structure.html` into your Settings page and call `refresh()` when Settings opens. An app whose private routes need a bearer token passes its own `fetchJson`, which rejects on a non-2xx answer; one with a clipboard fallback passes its own `copyText`.
 5. List `settings.data-structure` and `settings.data-structure-sheet` in your UX surface map.

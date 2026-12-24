@@ -14,10 +14,10 @@ The fleet's canonical **editor modal**: a native `<dialog>` with a `heading-lg` 
 1. Copy this `modal/` folder **verbatim** into your app's static dir. Do **not** edit `modal.css` per-app — every iOS rule in it is on-device-validated.
 2. Link the CSS **together with its three companions**, paste the skeleton, and drive it with the native dialog API. `modal.css` does not re-declare the inline control, the primary button or the close — `select-native/select-native.css` owns `.input-native`/`.select-native` (the 36px control), `button/button.css` owns `.button-primary` and its disabled recipe, and `icon-button/icon-button.css` owns the close's unpainted box, glyph states and 44px target:
    ```html
-   <link rel="stylesheet" href="/static/_vendored/select-native/select-native.css">
-   <link rel="stylesheet" href="/static/_vendored/button/button.css">
-   <link rel="stylesheet" href="/static/_vendored/icon-button/icon-button.css">
-   <link rel="stylesheet" href="/static/_vendored/modal/modal.css">
+   <link rel="stylesheet" href="/static/_vendored/controls/select-native/select-native.css">
+   <link rel="stylesheet" href="/static/_vendored/controls/button/button.css">
+   <link rel="stylesheet" href="/static/_vendored/controls/icon-button/icon-button.css">
+   <link rel="stylesheet" href="/static/_vendored/surfaces/modal/modal.css">
    ```
    ```js
    document.getElementById('exampleDialog').showModal();  // open

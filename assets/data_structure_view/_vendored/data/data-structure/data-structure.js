@@ -15,7 +15,7 @@
 
 'use strict';
 
-import { icon } from '../icons/icons.js';
+import { icon } from '../../shell/icons/icons.js';
 import { countOf, schemaModel } from './schema-model.js';
 import { createSheet } from './schema-sheet.js';
 
