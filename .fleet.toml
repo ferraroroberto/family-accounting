@@ -15,15 +15,15 @@ extra_roots = []
 [vendored]
 security_ratchet_doc = { src = "docs/ratchets/safety/security-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/security-ratchet.md" }
 box_lock_gate = { src = "scripts/box_lock_gate.ps1", sha = "de5b351ecbc58f0908bc1cbdcdf76fd41f36005d", dest = "scripts/box_lock_gate.ps1" }
-data-structure = { src = "app/webapp/static/_vendored/data/data-structure", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/data/data-structure" }
-card = { src = "app/webapp/static/_vendored/surfaces/card", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/card" }
-modal = { src = "app/webapp/static/_vendored/surfaces/modal", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/modal" }
-button = { src = "app/webapp/static/_vendored/controls/button", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/button" }
-icon-button = { src = "app/webapp/static/_vendored/controls/icon-button", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/icon-button" }
-segmented = { src = "app/webapp/static/_vendored/controls/segmented", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/controls/segmented" }
-settings-group = { src = "app/webapp/static/_vendored/surfaces/settings-group", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/surfaces/settings-group" }
-color-scheme = { src = "app/webapp/static/_vendored/shell/color-scheme", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/shell/color-scheme" }
-icons = { src = "app/webapp/static/_vendored/shell/icons", sha = "f6ffc0d", dest = "assets/data_structure_view/_vendored/shell/icons" }
+data-structure = { src = "app/webapp/static/_vendored/data/data-structure", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/data/data-structure" }
+card = { src = "app/webapp/static/_vendored/surfaces/card", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/surfaces/card" }
+modal = { src = "app/webapp/static/_vendored/surfaces/modal", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/surfaces/modal" }
+button = { src = "app/webapp/static/_vendored/controls/button", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/controls/button" }
+icon-button = { src = "app/webapp/static/_vendored/controls/icon-button", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/controls/icon-button" }
+segmented = { src = "app/webapp/static/_vendored/controls/segmented", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/controls/segmented" }
+settings-group = { src = "app/webapp/static/_vendored/surfaces/settings-group", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/surfaces/settings-group" }
+color-scheme = { src = "app/webapp/static/_vendored/shell/color-scheme", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/shell/color-scheme" }
+icons = { src = "app/webapp/static/_vendored/shell/icons", sha = "f6ffc0d8d840ca89022d25caaac45503a7fd80f5", dest = "assets/data_structure_view/_vendored/shell/icons" }
 
 # [structure_ratchet] -- the scaffold's baseline-and-ratchet layout stage. The gate
 # (scripts/verify-before-ship.ps1) runs fleet_ratchets.structure_ratchet, which fails when a
