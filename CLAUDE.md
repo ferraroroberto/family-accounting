@@ -34,6 +34,8 @@ Each is a stage of `scripts/verify-before-ship.ps1` (its header lists every stag
 - `[request_budget_ratchet]` (`fleet_ratchets.request_budget_ratchet`): `docs/ratchets/web/request-budget-ratchet.md`. A Streamlit app whose only browser JavaScript is the Data structure frame, which does not poll: the baseline is empty and `scan-per-request` is off.
 - `[personal_data_ratchet]` (`fleet_ratchets.personal_data_ratchet`): `docs/ratchets/safety/personal-data-ratchet.md`. The baseline records existing hits and may only shrink; `LICENSE` is excluded.
 - `[glossary_ratchet]` (`fleet_ratchets.glossary_ratchet`): `docs/ratchets/writing/glossary-ratchet.md`.
+- `[port_host_ratchet]` (`fleet_ratchets.port_host_ratchet`): `docs/ratchets/machine/port-host-ratchet.md`.
+- `[clean_tree_ratchet]` (`fleet_ratchets.clean_tree_ratchet`): `docs/ratchets/machine/clean-tree-ratchet.md`. Its start smoke is `scripts/smoke_start.py`, on scratch config and database.
 - `[security_ratchet]` (`fleet_ratchets.security_ratchet`): `docs/ratchets/safety/security-ratchet.md`. semgrep, pip-audit and gitleaks are isolated tools on `PATH`.
 ## Internal architecture
 
