@@ -35,6 +35,7 @@ family-accounting/
 │   ├── import_bank_files.py    # run the configured imports
 │   ├── classify_triage.py      # unclassified report and keyword vetting
 │   ├── restore_concept_labels.py # one-off: restore the concept-9 label into stored CaixaBank rows, rehash, reclassify
+│   ├── smoke_start.py          # one scratch-data page run, the clean tree ratchet's start smoke
 │   ├── verify-before-ship.ps1  # the verification gate
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
 │
@@ -77,5 +78,7 @@ None: `.ratchets/structure.json` is empty, so every file, function and directory
 .\.venv\Scripts\python.exe -m fleet_ratchets.glossary_ratchet
 .\.venv\Scripts\python.exe -m fleet_ratchets.personal_data_ratchet
 .\.venv\Scripts\python.exe -m fleet_ratchets.security_ratchet
+.\.venv\Scripts\python.exe -m fleet_ratchets.port_host_ratchet
+.\.venv\Scripts\python.exe -m fleet_ratchets.clean_tree_ratchet
 powershell -File scripts/verify-before-ship.ps1
 ```

@@ -63,6 +63,13 @@
                              gains a local user path, an email address, the owner's handle or a
                              word from the machine-local term list, beyond the committed
                              baseline. Exit 3 = "not confirmed" (no term list to read): a failure.
+     11d. port host ratchet - fleet_ratchets.port_host_ratchet: fails when a script or code file
+                             gains a port or machine-local host literal beyond the committed
+                             baseline. Exit 3 = "not confirmed": a failure, never a pass.
+     11e. clean tree ratchet - fleet_ratchets.clean_tree_ratchet: runs scripts/smoke_start.py and
+                             fails when that start changes `git status` beyond the committed
+                             baseline. Exit 3 = "not confirmed" (the smoke did not run or
+                             exit 0): a failure, never a pass.
      12. pytest          - the unit suite, bracketed by the runtime write probe
                              (--snapshot before, --probe after): fails on any untracked
                              or ignored file the tests left under a code folder
@@ -112,6 +119,8 @@ Invoke-Stage "runtime write ratchet" { & $py -m fleet_ratchets.runtime_write_rat
 Invoke-Stage "glossary ratchet" { & $py -m fleet_ratchets.glossary_ratchet }
 Invoke-Stage "personal data ratchet" { & $py -m fleet_ratchets.personal_data_ratchet }
 Invoke-Stage "security ratchet" { & $py -m fleet_ratchets.security_ratchet }
+Invoke-Stage "port host ratchet" { & $py -m fleet_ratchets.port_host_ratchet }
+Invoke-Stage "clean tree ratchet" { & $py -m fleet_ratchets.clean_tree_ratchet }
 # Runtime write probe, first half: what already sits untracked or ignored under
 # the code folders, so the probe after the tests names only what they wrote.
 $runtimeSnapshot = Join-Path ([IO.Path]::GetTempPath()) "runtime-write-snapshot-$PID.json"

@@ -107,6 +107,9 @@ flowchart TB
   subgraph cli["scripts/ — CLI entry points (no Streamlit)"]
     IMPORTCLI["import_bank_files.py\nrun configured imports; --dry-run"]
     TRIAGE["classify_triage.py\nunclassified report, keyword\ncollision check, compensation table"]
+    SMOKE["smoke_start.py
+one page run on scratch data
+(clean tree ratchet)"]
     LABELS["restore_concept_labels.py\none-off: restore concept-9 label,\nrehash, reclassify; --apply backs up"]
   end
   IMPORTCLI --> INGEST
@@ -117,6 +120,8 @@ flowchart TB
   LABELS --> DB
   LABELS --> CAIXA
   LABELS --> CFGMGR
+  SMOKE --> CFGMGR
+  SMOKE --> DB
 
   subgraph tests["tests/ — pytest"]
     TESTFILES["test_calculator · test_classifier · test_database ·\ntest_parsers · test_caixabank_xlsx · test_concept_labels · test_source_resolution ·\ntest_configuration_keywords · test_integration · test_reports ·\ntest_tx_state · test_tx_characterisation · test_query ·\ntest_data_structure_browser (Playwright)"]

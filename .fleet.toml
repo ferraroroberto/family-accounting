@@ -45,6 +45,8 @@ request_budget_ratchet_doc = { src = "docs/ratchets/web/request-budget-ratchet.m
 runtime_write_ratchet_doc = { src = "docs/ratchets/safety/runtime-write-ratchet.md", sha = "8720322", dest = "docs/ratchets/safety/runtime-write-ratchet.md" }
 static_ratchet_doc = { src = "docs/ratchets/code/static-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/static-ratchet.md" }
 structure_ratchet_doc = { src = "docs/ratchets/code/structure-ratchet.md", sha = "8720322", dest = "docs/ratchets/code/structure-ratchet.md" }
+port_host_ratchet_doc = { src = "docs/ratchets/machine/port-host-ratchet.md", sha = "de45032", dest = "docs/ratchets/machine/port-host-ratchet.md" }
+clean_tree_ratchet_doc = { src = "docs/ratchets/machine/clean-tree-ratchet.md", sha = "de45032", dest = "docs/ratchets/machine/clean-tree-ratchet.md" }
 
 [structure_ratchet]
 enabled  = true
@@ -198,6 +200,23 @@ baseline = ".ratchets/glossary.json"
 enabled  = true
 baseline = ".ratchets/personal-data.json"
 exclude  = ["LICENSE"]
+
+# [port_host_ratchet] -- fleet_ratchets.port_host_ratchet fails when a tracked script or code file
+# gains a port or machine-local host literal written outside the config and its samples,
+# beyond .ratchets/port-host.json. Mechanism: docs/ratchets/machine/port-host-ratchet.md.
+[port_host_ratchet]
+enabled  = true
+baseline = ".ratchets/port-host.json"
+
+# [clean_tree_ratchet] -- fleet_ratchets.clean_tree_ratchet runs one start of the app and fails
+# when `git status` changes beyond .ratchets/clean-tree.json. A Streamlit page runs only for a
+# browser session, so the smoke is a command: scripts/smoke_start.py renders the page once
+# on a scratch config and database. Mechanism: docs/ratchets/machine/clean-tree-ratchet.md.
+[clean_tree_ratchet]
+enabled   = true
+baseline  = ".ratchets/clean-tree.json"
+smoke     = ["{python}", "scripts/smoke_start.py", "--data-dir", "{data_dir}"]
+timeout_s = 90
 
 # ---------------------------------------------------------------------------
 # Security ratchet. fleet_ratchets.security_ratchet runs maintained scanners (ruff's
