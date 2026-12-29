@@ -1,7 +1,7 @@
 #Requires -Version 5.1
 <#
 .SYNOPSIS
-    Pre-ship verification gate for family-accounting. One pass/fail pipeline.
+    Pre-ship verification gate for this repo. One pass/fail pipeline.
 
 .DESCRIPTION
     Runs, fail-fast:

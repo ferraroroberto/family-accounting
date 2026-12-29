@@ -3,7 +3,7 @@
 Where code goes in this repo. The root folders match the `streamlit` shape declared in `.fleet.toml`; `fleet_ratchets.structure_ratchet` checks that on every gate run.
 
 ```
-family-accounting/
+<repo root>/
 ├── app/                        # Streamlit UI — the only place that imports streamlit
 │   ├── streamlit_app.py        # entry point: page config, sidebar, tab routing
 │   ├── dashboard.py            # Dashboard tab: charts and transaction table
