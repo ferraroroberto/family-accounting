@@ -186,7 +186,7 @@ def test_manual_override_pins_a_row_against_reclassification(tmp_path) -> None:
 
     conn = connect(tmp_path / "t.db")
     init_db(conn)
-    desc = "transfer from roberto ferraro"
+    desc = "transfer from an account holder"
     insert_transactions(conn, [{
         "source": "revolut_joint", "date": "2026-05-19", "description": desc,
         "amount": 5000.0, "category": "contribution", "direction": "contribution",
