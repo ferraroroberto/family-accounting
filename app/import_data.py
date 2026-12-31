@@ -9,6 +9,13 @@ from app._reclass_view import render_reclass_summary
 from app.data_loader import clear_data_caches, get_config
 from src.config_manager import default_config_path, load_config, resolve_source_file
 from src.ingest import import_all_configured, load_and_parse_source, reclassify_database
+from src.logger import get_logger
+
+log = get_logger(__name__)
+
+_NO_MATCH_HINT = (
+    "Download the export into the source folder, or fix the pattern in `config.json`."
+)
 
 
 def _show_import_summary(res: dict) -> None:
@@ -48,6 +55,35 @@ def _show_import_summary(res: dict) -> None:
         st.dataframe(pd.DataFrame(rows), width="stretch", hide_index=True)
 
 
+def _render_preview(cfg: dict, sources: list[dict]) -> None:
+    st.subheader("Preview (local file)")
+    which = st.selectbox("Source", options=[s["id"] for s in sources], key="prev_src")
+    spec = next(x for x in sources if x["id"] == which)
+    try:
+        p = resolve_source_file(cfg, spec["file"])
+    except FileNotFoundError:
+        log.warning("No file for source %s", spec["id"], exc_info=True)
+        st.warning(f"`{spec['file']}` — no match. {_NO_MATCH_HINT}")
+        return
+    st.caption(f"Would parse `{p.name}`")
+    if p.is_file() and st.button("Preview", key="btn_preview"):
+        with st.spinner("Parsing…"):
+            rows = load_and_parse_source(cfg, spec)
+        st.write(f"{len(rows)} rows (classified in memory).")
+        st.dataframe(
+            [
+                {
+                    "date": r["date"],
+                    "amount": r["amount"],
+                    "category": r["category"],
+                    "description": r["description"][:80],
+                }
+                for r in rows[:50]
+            ],
+            width="stretch",
+        )
+
+
 def render() -> None:
     st.header("Import data")
 
@@ -70,9 +106,10 @@ def render() -> None:
     for s in sources:
         try:
             p = resolve_source_file(cfg, s["file"])
-        except FileNotFoundError as e:
+        except FileNotFoundError:
+            log.warning("No file for source %s", s["id"], exc_info=True)
             st.warning(f"**{s['id']}** → `{s['file']}` — no match")
-            st.caption(str(e))
+            st.caption(_NO_MATCH_HINT)
             continue
         if p.is_file():
             st.write(f"- **{s['id']}** → `{p.name}`")
@@ -84,8 +121,13 @@ def render() -> None:
         with st.spinner("Importing…"):
             try:
                 res = import_all_configured(cfg=load_config(cfg_path))
-            except Exception as e:
-                st.error(str(e))
+            except FileNotFoundError:
+                log.exception("Import failed: a source file is missing")
+                st.error(f"Import failed: a configured source has no file. {_NO_MATCH_HINT}")
+                return
+            except Exception:
+                log.exception("Import failed")
+                st.error("Import failed. The cause is in the app's console log.")
                 return
         clear_data_caches()
         st.session_state.last_import_summary = res
@@ -117,29 +159,4 @@ def render() -> None:
         st.subheader("Last reclassify summary")
         render_reclass_summary(st.session_state.last_reclass_summary)
 
-    st.subheader("Preview (local file)")
-    which = st.selectbox("Source", options=[s["id"] for s in sources], key="prev_src")
-    spec = next(x for x in sources if x["id"] == which)
-    try:
-        p = resolve_source_file(cfg, spec["file"])
-    except FileNotFoundError as e:
-        st.warning(str(e))
-        return
-    st.caption(f"Would parse `{p.name}`")
-    if p.is_file() and st.button("Preview", key="btn_preview"):
-        with st.spinner("Parsing…"):
-            rows = load_and_parse_source(cfg, spec)
-        st.write(f"{len(rows)} rows (classified in memory).")
-        st.dataframe(
-            [
-                {
-                    "date": r["date"],
-                    "amount": r["amount"],
-                    "category": r["category"],
-                    "description": r["description"][:80],
-                }
-                for r in rows[:50]
-            ],
-            width="stretch",
-        )
-
+    _render_preview(cfg, sources)
