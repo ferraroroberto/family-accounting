@@ -23,6 +23,7 @@ from src.config_manager import (
     save_config,
 )
 from src.ingest import reclassify_database
+from src.logger import get_logger
 from src.rules.classifier import ALL_CATEGORIES, RULE_CATEGORIES
 from src.store.database import (
     clear_manual_override,
@@ -31,6 +32,8 @@ from src.store.database import (
     list_manual_overrides,
     set_manual_override,
 )
+
+log = get_logger(__name__)
 
 # Rows shown in the filtered transaction tables (newest first).
 _TABLE_ROW_CAP = 500
@@ -229,8 +232,9 @@ def _save_keywords(
         stats[key] = {"new": new_n, "duplicates_skipped": skipped_dupes}
     try:
         save_config(base, cfg_path)
-    except Exception as e:
-        st.error(str(e))
+    except Exception:
+        log.exception("Saving the configuration failed")
+        st.error("Could not save `config.json`. The cause is in the app's console log.")
         return False
     st.session_state[session_stats_key] = stats
     clear_data_caches()
@@ -300,6 +304,7 @@ def _render_keyword_editor(
             key=f"{tab_prefix}_keywords_{key}",
         )
 
+    # security-exempt: the app has no sign-in by design, both partners edit the same rules; who can reach it is a network setting (docs/quick-reference.md, "Ports")
     if st.button("Save and reclassify", type="primary", key=f"btn_{tab_prefix}_save"):
         if not _save_keywords(cfg_path, rules_key, widgets, session_stats_key, session_reclass_key):
             return
