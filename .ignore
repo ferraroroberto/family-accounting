@@ -25,4 +25,6 @@
 /docs/ratchets/writing/glossary-ratchet.md
 /docs/ratchets/writing/instruction-ratchet.md
 /scripts/box_lock_gate.ps1
+/src/schema_routes.py
+/tests/unit/security/README.md
 # END vendored-copies
