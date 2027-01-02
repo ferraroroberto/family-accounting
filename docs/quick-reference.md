@@ -46,7 +46,7 @@ The app has no `.env` file and holds no secrets or bank credentials.
 | `config.json` in an editor | restart, because the running app caches it |
 | Keywords on the **Configuration** tab | nothing; saving applies them and reclassifies |
 | `app/.streamlit/config.toml` | restart |
-| `assets/data_structure_view/` | nothing to restart; hard-reload the page (Ctrl+F5) |
+| `assets/data_structure_view/static/` | nothing to restart; hard-reload the page (Ctrl+F5) |
 | The database, through a command-line script | nothing to restart; reload the page |
 | Python under `scripts/` | nothing; the next run uses it |
 

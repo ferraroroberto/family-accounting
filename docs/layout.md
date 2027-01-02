@@ -40,7 +40,7 @@ Where code goes in this repo. The root folders match the `streamlit` shape decla
 │   └── (helper modules)        # vendored modules the ratchets import (structure_*, conventions_*, request_budget_scan, runtime_write_resolve, instruction_*) and box_lock_gate.ps1; re-vendor, never edit
 │
 ├── assets/                     # files the app ships to the browser
-│   └── data_structure_view/    # the Data structure component frame: index.html, host.js, host.css and _vendored/ (re-vendor, never edit)
+│   └── data_structure_view/static/  # the Data structure component frame: index.html, host.js, host.css and _vendored/ (re-vendor, never edit)
 │
 ├── tests/                      # pytest suite, one module per concern, in tests/unit/<domain>/
 └── docs/                       # durable reference: start-here, quick-reference, this file, tx-state, the fleet glossary and architecture.mmd

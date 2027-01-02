@@ -1,13 +1,13 @@
 # BEGIN vendored-copies (generated from .fleet.toml [vendored]; edit the manifest, not this block)
-/assets/data_structure_view/_vendored/controls/button
-/assets/data_structure_view/_vendored/controls/icon-button
-/assets/data_structure_view/_vendored/controls/segmented
-/assets/data_structure_view/_vendored/data/data-structure
-/assets/data_structure_view/_vendored/shell/color-scheme
-/assets/data_structure_view/_vendored/shell/icons
-/assets/data_structure_view/_vendored/surfaces/card
-/assets/data_structure_view/_vendored/surfaces/modal
-/assets/data_structure_view/_vendored/surfaces/settings-group
+/assets/data_structure_view/static/_vendored/controls/button
+/assets/data_structure_view/static/_vendored/controls/icon-button
+/assets/data_structure_view/static/_vendored/controls/segmented
+/assets/data_structure_view/static/_vendored/data/data-structure
+/assets/data_structure_view/static/_vendored/shell/color-scheme
+/assets/data_structure_view/static/_vendored/shell/icons
+/assets/data_structure_view/static/_vendored/surfaces/card
+/assets/data_structure_view/static/_vendored/surfaces/modal
+/assets/data_structure_view/static/_vendored/surfaces/settings-group
 /docs/fleet-glossary.md
 /docs/ratchets/code/comment-ratchet.md
 /docs/ratchets/code/conventions-ratchet.md
