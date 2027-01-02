@@ -43,6 +43,7 @@ docs_ratchet_doc = { src = "docs/ratchets/writing/docs-ratchet.md", sha = "2f4d8
 glossary_ratchet_doc = { src = "docs/ratchets/writing/glossary-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/writing/glossary-ratchet.md" }
 instruction_ratchet_doc = { src = "docs/ratchets/writing/instruction-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/writing/instruction-ratchet.md" }
 personal_data_ratchet_doc = { src = "docs/ratchets/safety/personal-data-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/safety/personal-data-ratchet.md" }
+design_lint_ratchet_doc = { src = "docs/ratchets/web/design-lint-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/web/design-lint-ratchet.md" }
 request_budget_ratchet_doc = { src = "docs/ratchets/web/request-budget-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/web/request-budget-ratchet.md" }
 runtime_write_ratchet_doc = { src = "docs/ratchets/safety/runtime-write-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/safety/runtime-write-ratchet.md" }
 static_ratchet_doc = { src = "docs/ratchets/code/static-ratchet.md", sha = "2f4d8ccd3ac3f3cfe2c37ee590c5e72d20a3aefb", dest = "docs/ratchets/code/static-ratchet.md" }
@@ -290,3 +291,9 @@ not_run      = [
 python       = "3.14"
 requirements = ["requirements.txt"]
 unit         = ["tests"]
+
+# The gate holds the colours and fonts this app writes beside its Streamlit theme,
+# in the folders named here, to .ratchets/design-lint.json.
+[design_lint_ratchet]
+enabled   = true
+streamlit = ["app"]
